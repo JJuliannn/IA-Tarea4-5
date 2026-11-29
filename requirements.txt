@@ -1,0 +1,11 @@
+# Núcleo (Persona 1)
+anthropic>=2.14
+mcp>=2.3,<3
+psycopg[binary]>=3.2
+pydantic>=2.7
+python-dotenv>=1.0
+langfuse>=5.2,<6
+pytest>=8
+
+# Persona 2 (RAG) - agregar aquí: chromadb / sentence-transformers / pypdf / python-docx ...
+# Persona 3 (UI / web) - agregar aquí: streamlit ...

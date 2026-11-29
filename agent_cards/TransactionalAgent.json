@@ -1,0 +1,63 @@
+{
+  "agent_name": "TransactionalAgent",
+  "description": "Agente especializado en consultar transacciones financieras FICTICIAS mediante el MCP Server fintrack-mcp, detectar actividad sospechosa y abrir casos de revisión de fraude.",
+  "role": "Especialista transaccional / antifraude. Única puerta de acceso a datos transaccionales.",
+  "model": "claude-sonnet-5-5",
+  "skills": [
+    {
+      "name": "query_transactions",
+      "description": "Responder preguntas sobre transacciones, clientes y alertas."
+    },
+    {
+      "name": "create_fraud_case",
+      "description": "Abrir un caso de revisión de fraude para una transacción."
+    }
+  ],
+  "allowed_tools": [
+    "mcp:get_transaction_by_id",
+    "mcp:search_transactions",
+    "mcp:get_customer_risk_summary",
+    "mcp:get_recent_flagged_transactions",
+    "mcp:create_fraud_case",
+    "mcp:list_fraud_cases",
+    "mcp:get_tool_usage_rules"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Pregunta del usuario en lenguaje natural"
+      },
+      "context": {
+        "type": "string",
+        "description": "Contexto de la conversación (opcional)"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "description": "A2AResult: answer + data_used (herramientas, tablas, filtros, reglas aplicadas) + tool_calls + sources(kind='mcp')"
+  },
+  "restrictions": [
+    "No accede directamente a la base de datos; sólo vía MCP Server.",
+    "Toda llamada al MCP incluye una justificación.",
+    "Nunca muestra números de cuenta completos (sólo ****1234) ni datos personales.",
+    "No modifica transacciones; sólo puede crear casos de fraude.",
+    "No realiza consultas masivas sin filtros; las búsquedas históricas llevan rango de fechas.",
+    "Explica qué datos usó para llegar a cada conclusión.",
+    "No usa búsqueda web ni los apuntes del curso."
+  ],
+  "example_call": {
+    "receiver": "TransactionalAgent",
+    "skill": "query_transactions",
+    "justification": "El usuario pregunta por transacciones sospechosas recientes.",
+    "input": {
+      "query": "¿Qué transacciones sospechosas hubo en los últimos 7 días?"
+    }
+  },
+  "version": "1.0"
+}

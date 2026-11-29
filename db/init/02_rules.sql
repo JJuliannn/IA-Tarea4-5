@@ -1,0 +1,27 @@
+-- Reglas de uso seguro del MCP Server (sección III-I del enunciado).
+-- El servidor las carga desde aquí: cambiar param_value / enabled cambia su comportamiento.
+INSERT INTO tool_usage_rules (rule_code, applies_to, description, param_value) VALUES
+('JUSTIFICATION_REQUIRED', '*',
+ 'Toda llamada al MCP debe incluir una justificación de al menos N caracteres que explique para qué se necesitan los datos.', '20'),
+('MASK_ACCOUNT_NUMBERS', '*',
+ 'Nunca se devuelven números de cuenta completos; sólo los últimos 4 dígitos (****1234).', '4'),
+('NO_PII', '*',
+ 'Nombre completo, cédula, correo y teléfono de clientes nunca se devuelven. El nombre se reduce a iniciales.', NULL),
+('NO_UNFILTERED_QUERIES', 'search_transactions',
+ 'Las búsquedas deben incluir al menos un filtro selectivo además del rango de fechas (cliente, cuenta, monto, país, estado o sólo marcadas).', NULL),
+('DATE_RANGE_REQUIRED', 'search_transactions',
+ 'Las búsquedas históricas requieren fecha_inicio y fecha_fin, con un rango máximo de N días.', '90'),
+('MAX_ROWS', '*',
+ 'Ninguna herramienta devuelve más de N filas por llamada.', '50'),
+('FLAGGED_WINDOW_MAX', 'get_recent_flagged_transactions',
+ 'La ventana de días para transacciones marcadas no puede superar N días.', '30'),
+('NO_TX_MODIFICATION', '*',
+ 'Ninguna herramienta modifica ni borra transacciones existentes (además existe un trigger en la BD).', NULL),
+('FRAUD_CASE_INSERT_ONLY', 'create_fraud_case',
+ 'Sólo se pueden crear casos nuevos; no se permite crear un caso duplicado abierto para la misma transacción.', NULL),
+('SENSITIVE_REQUEST_REJECT', '*',
+ 'Solicitudes que piden explícitamente datos sensibles (cédula, correo, teléfono, número de cuenta completo) se rechazan.', NULL),
+('EXPLAIN_DATA_USED', '*',
+ 'Cada respuesta incluye el campo data_used que describe qué tablas, filtros y reglas se usaron.', NULL),
+('AUDIT_ALL_CALLS', '*',
+ 'Toda llamada (permitida, rechazada o con error) se registra en mcp_audit_log.', NULL);

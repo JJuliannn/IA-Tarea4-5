@@ -1,0 +1,31 @@
+# Servicios de infraestructura de la Tarea 04-05.
+#   docker compose up -d db          -> Postgres con el esquema (db/init/*.sql)
+#   python -m db.seed                -> pobla datos ficticios
+# Langfuse: se recomienda Langfuse Cloud (ver .env.example). Si el grupo prefiere
+# local, Persona 3 agrega aquí el stack oficial de langfuse (docker-compose de langfuse).
+services:
+  db:
+    image: postgres:16
+    container_name: tarea45_db
+    environment:
+      POSTGRES_DB: fintrack
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin_pwd
+    ports:
+      - "5433:5432"          # 5433 para no chocar con un Postgres local
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d fintrack"]
+      interval: 5s
+      retries: 10
+
+  adminer:                    # UI web para mostrar "evidencia de registros en la BD"
+    image: adminer
+    ports:
+      - "8081:8080"
+    depends_on: [db]
+
+volumes:
+  pgdata:
