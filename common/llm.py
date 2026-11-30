@@ -92,10 +92,8 @@ def _result(resp, model: str) -> LLMResult:
     um = resp.usage_metadata
     usage = {"input_tokens": (um.prompt_token_count or 0) if um else 0,
              "output_tokens": ((um.candidates_token_count or 0) + (um.thoughts_token_count or 0)) if um else 0}
-    try:
-        text = resp.text or ""
-    except Exception:
-        text = ""
+    parts = (cand.content.parts or []) if cand is not None and cand.content else []
+    text = "".join(p.text for p in parts if p.text and not p.thought)
     return LLMResult(text=text.strip(), model=model, finish_reason=finish, usage=usage, raw=resp)
 
 

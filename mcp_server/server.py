@@ -186,7 +186,7 @@ def search_transactions(justification: str, date_from: str, date_to: str, custom
         return rows, {"tables": ["transactions", "accounts"],
                       "filters": {"date_from": str(d1), "date_to": str(d2),
                                   **{k: v for k, v in filters.items() if v not in (None, "", False)}},
-                      "aggregates": {k: float(v) for k, v in agg.items()},
+                      "aggregates": {k: v if isinstance(v, int) else float(v) for k, v in agg.items()},
                       "truncated": agg["total_matches"] > lim, "limit": lim}
 
     return _guarded("search_transactions", justification=justification, agent_name=agent_name,
@@ -227,7 +227,7 @@ def get_customer_risk_summary(customer_id: str, justification: str, days: int = 
                           " JOIN transactions t USING(transaction_id) JOIN accounts a USING(account_id)"
                           " WHERE a.customer_id=%s", (cid,)).fetchall()
         out = dict(cust)
-        out.update({k: float(v) for k, v in stats.items()})
+        out.update({k: v if isinstance(v, int) else float(v) for k, v in stats.items()})
         out["window_days"] = d
         out["flag_reasons"] = {x["reason"]: x["n"] for x in reasons}
         out["accounts"] = [sec.scrub_row(a, r) for a in accts]
