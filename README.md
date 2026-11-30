@@ -9,6 +9,7 @@ db/            init/*.sql (esquema + roles + reglas) y seed.py (datos ficticios)
 mcp_server/    MCP Server "fintrack-mcp" (herramientas controladas) + security.py (reglas)
 agents/        transactional_agent.py (+ rag_agent, web_search_agent, summarizer_agent, orchestrator)
 memory/        MemoryStore (memoria de sesión + histórica) y memory_tool
+rag/           ingesta, limpieza, segmentación A/B e indexación de apuntes
 agent_cards/   contratos A2A exportados en JSON
 tests/         pruebas de reglas de seguridad
 ```
@@ -23,6 +24,46 @@ python -m db.seed                    # --reset para regenerar
 pytest -q
 python -m agents.transactional_agent "Dame un resumen de riesgo del cliente CUST-000012"
 ```
+
+## Índices de apuntes
+
+Con el entorno virtual activo y los apuntes PDF, DOCX o Markdown en `data/apuntes/`:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m rag.index --device cpu
+python -m rag.index --check
+```
+
+`metadata.csv` asocia cada nombre de archivo con autor, fecha ISO, tema y semana.
+Las fechas del catálogo tienen prioridad para que las discrepancias del corpus
+se puedan corregir conservando los nombres de los PDF.
+
+- `notes_A` usa ventanas de 500 tokens con 100 de solapamiento. Cada fragmento registra la sección donde empieza.
+- `notes_B` usa secciones del documento. Las secciones largas se subdividen con el mismo presupuesto y solapamiento.
+
+Ambas colecciones guardan el texto citable con su rango de páginas. Los PDF
+usan las páginas originales y DOCX y Markdown se registran como una página lógica.
+Las colecciones usan embeddings locales de [multilingual-e5-base](https://huggingface.co/intfloat/multilingual-e5-base),
+con 768 dimensiones y distancia coseno. La primera ejecución descarga aproximadamente
+1,1 GB de pesos en `data/models/`. Chroma persiste las colecciones en `data/chroma/`.
+Al reconstruir, el indexador reutiliza una compilación completa del mismo corpus
+y elimina los fragmentos obsoletos si cambian los apuntes o sus metadatos.
+
+### Consulta de los apuntes
+
+La herramienta `rag_tool(query, k=5, config="B", filters=None)` recupera texto,
+similitud coseno y metadatos de los fragmentos desde Chroma y E5 locales.
+Los filtros exactos se combinan con AND, por ejemplo
+`{"week": 15, "date": "2026-11-12"}`.
+
+Registrá `RAGAgent()` en `AgentRegistry` y enviá un `A2ATask` a
+`NotesRAGAgent` con `input={"query": "¿Qué es el descenso del gradiente?"}`.
+`search_notes` devuelve los fragmentos de forma local. `answer_from_notes`
+hace una llamada a `common.llm.chat` cuando hay fragmentos disponibles, con
+hasta cinco fragmentos y 768 tokens de salida. El wrapper gestiona los
+reintentos por errores transitorios. El agente arma las citas a partir de
+los archivos, autores y páginas recuperados.
 
 ## MCP Server (fintrack-mcp)
 Herramientas: `get_transaction_by_id`, `search_transactions`, `get_customer_risk_summary`,

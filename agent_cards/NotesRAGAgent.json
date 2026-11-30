@@ -1,0 +1,92 @@
+{
+  "agent_name": "NotesRAGAgent",
+  "description": "Recupera fragmentos de los apuntes del curso y responde con citas verificables.",
+  "role": "Especialista en los apuntes de Inteligencia Artificial.",
+  "model": "gemini-3.5-flash-lite",
+  "skills": [
+    {
+      "name": "search_notes",
+      "description": "Recupera y devuelve los fragmentos pertinentes."
+    },
+    {
+      "name": "answer_from_notes",
+      "description": "Responde con citas a los fragmentos recuperados."
+    }
+  ],
+  "allowed_tools": [
+    "rag_tool"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Pregunta autónoma para recuperar apuntes."
+      },
+      "context": {
+        "type": "string",
+        "description": "Contexto opcional para interpretar la pregunta."
+      },
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 5
+      },
+      "config": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B"
+        ],
+        "default": "B"
+      },
+      "filters": {
+        "type": "object",
+        "description": "Filtros exactos que deben cumplirse conjuntamente.",
+        "properties": {
+          "file_name": {
+            "type": "string"
+          },
+          "authors": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "week": {
+            "type": "integer"
+          },
+          "section": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "description": "A2AResult con respuesta, fuentes de tipo notes, recuperación y uso de tokens."
+  },
+  "restrictions": [
+    "Las afirmaciones de la respuesta deben apoyarse en los fragmentos recuperados.",
+    "Cada cita debe corresponder a un documento y a sus autores registrados.",
+    "Declara insuficiencia cuando los fragmentos no permiten responder.",
+    "Los apuntes son la única fuente de evidencia."
+  ],
+  "example_call": {
+    "receiver": "NotesRAGAgent",
+    "skill": "answer_from_notes",
+    "justification": "La pregunta trata sobre un concepto del curso.",
+    "input": {
+      "query": "¿Qué es el descenso del gradiente?"
+    }
+  },
+  "version": "1.0"
+}
