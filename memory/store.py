@@ -197,7 +197,7 @@ MEMORY_TOOL_SCHEMA = {
 
 @observe(name="tool.memory_tool", as_type="tool")
 def memory_tool(store: MemoryStore, *, user_id: str, session_id: str, action: str, **params) -> dict:
-    """Ejecuta la Memory Tool. La llama el Orquestador cuando Claude pide `memory_tool`."""
+    """Ejecuta la Memory Tool. La llama el Orquestador cuando el LLM pide `memory_tool`."""
     update_span(input={"action": action, **params})
     if action == "search_history":
         data = store.search_history(user_id, params.get("query") or "", params.get("date_from"),

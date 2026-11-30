@@ -2,7 +2,7 @@
   "agent_name": "TransactionalAgent",
   "description": "Agente especializado en consultar transacciones financieras FICTICIAS mediante el MCP Server fintrack-mcp, detectar actividad sospechosa y abrir casos de revisión de fraude.",
   "role": "Especialista transaccional / antifraude. Única puerta de acceso a datos transaccionales.",
-  "model": "claude-sonnet-5-5",
+  "model": "gemini-3.5-flash-lite",
   "skills": [
     {
       "name": "query_transactions",

@@ -7,8 +7,9 @@ Entrega: **jueves 3 de diciembre de 2026**. Repo único, cada quien trabaja en s
 | Tema | Decisión |
 |---|---|
 | Lenguaje | Python 3.11+ (venv en `.venv`, `pip install -r requirements.txt`) |
-| LLM | Anthropic SDK. Llamar **siempre** a través de `common/llm.py::chat()` (así todo queda trazado en Langfuse) |
-| Modelos | Orquestador `claude-opus-5-5` · RAG / Web / Transaccional `claude-sonnet-5-5` · Resumidor `claude-haiku-5-5` (en `common/config.py::MODELS`) |
+| LLM | **Google Gemini (plan gratuito)**, SDK `google-genai`. Llamar **siempre** a través de `common/llm.py` (`chat`, `run_tools`, `arun_tools`), nunca al SDK directo: así todo queda trazado en Langfuse y hay reintentos ante el error 429 |
+| Modelos | Orquestador `gemini-3.8-flash` · RAG / Web / Transaccional `gemini-3.5-flash-lite` · Resumidor `gemini-3.1-flash-lite` (en `common/config.py::MODELS`, configurables por `.env`). Los modelos Pro no tienen cuota gratis |
+| Llave | Cada integrante crea **su propia** `GEMINI_API_KEY` en https://aistudio.google.com/apikey (los límites gratuitos son por proyecto). Ver límites propios en https://aistudio.google.com/rate-limit |
 | Contratos A2A | `common/contracts.py`: todo agente hereda `BaseAgent`, define una `CARD: AgentCard` y su `handle(A2ATask) -> A2AResult` |
 | Comunicación | El orquestador **sólo** llama agentes con `AgentRegistry.dispatch(task)`, que registra cada llamada en `agent_call_log` |
 | Observabilidad | Langfuse Cloud. Usar `common/tracing.py` (`@observe`, `update_span`, `trace_attributes`) |
@@ -23,7 +24,7 @@ Rúbrica aproximada por persona: P1 ≈ 33 pts · P2 ≈ 29 pts · P3 ≈ 38 pts
 
 - `docker-compose.yml`, `db/init/*.sql` (esquema, roles de mínimo privilegio, trigger que vuelve inmutables las transacciones, reglas de uso), `db/seed.py` (datos ficticios con los 6 patrones sospechosos)
 - `mcp_server/` (7 herramientas controladas, sin `execute_sql`, reglas en `security.py`, auditoría en `mcp_audit_log`)
-- `agents/transactional_agent.py` (cliente MCP + Claude, card A2A)
+- `agents/transactional_agent.py` (cliente MCP + Gemini, card A2A)
 - `memory/store.py` (memoria de sesión + histórica + Memory Tool + registro de llamadas entre agentes)
 - `common/` (config, contratos A2A, wrapper del LLM, tracing)
 - **Pendiente P1:** 5 preguntas de evaluación transaccionales + preguntas de memoria; secciones del informe *MCP*, *Seguridad*, *Memoria*; **consolidar el informe IEEE** y el README de reproducibilidad; armar el .zip final.
@@ -42,7 +43,7 @@ Rúbrica aproximada por persona: P1 ≈ 33 pts · P2 ≈ 29 pts · P3 ≈ 38 pts
    - **Config A:** tamaño fijo por tokens con solapamiento (ej. 500 tokens, 100 de solape).
    - **Config B:** segmentación semántica/estructural por secciones (títulos markdown / encabezados), subdividiendo secciones largas.
 4. `rag/index.py` – embeddings + base vectorial (sugerido: **ChromaDB** persistente en `data/chroma/`, una colección por config: `notes_A`, `notes_B`).
-   Modelo de embeddings sugerido: `intfloat/multilingual-e5-base` o `BAAI/bge-m3` (local, gratis, multilingüe). **Justificar** en el informe: costo, idioma español, dimensión, calidad.
+   Modelo de embeddings sugerido: `gemini-embedding-001` (gratis en el plan gratuito, multilingüe; `client.models.embed_content`) o uno local como `intfloat/multilingual-e5-base` / `BAAI/bge-m3` (sin límites de cuota). **Justificar** en el informe: costo, idioma español, dimensión, calidad. Recomendado el local si el plan gratuito empieza a dar errores 429 al indexar.
 5. `rag/tool.py` – función **`rag_tool(query: str, k: int = 5, config: str = "B", filters: dict | None = None) -> list[dict]`**
    que devuelve fragmentos `{text, score, file_name, authors, date, topic, week, section}`. Decorar con `@observe(name="tool.rag", as_type="retriever")` para que Langfuse muestre los fragmentos.
 6. `agents/rag_agent.py` – clase `RAGAgent(BaseAgent)` con `CARD` (nombre `NotesRAGAgent`, modelo `MODELS.medium`, skills `search_notes` y `answer_from_notes`).
@@ -67,14 +68,14 @@ registry.dispatch(A2ATask(receiver="NotesRAGAgent", skill="answer_from_notes",
 **Rúbrica:** Orquestación y comunicación (14) + Arquitectura multi-agente (10) + Observabilidad (11) + Interfaz y demo (5)
 
 ### Qué construir
-1. `agents/orchestrator.py` – `Orchestrator` con `MODELS.orchestrator` (`claude-opus-5-5`, `effort="high"`).
-   - Expone a Claude **una herramienta por agente** (`ask_notes_agent`, `ask_web_agent`, `ask_summarizer_agent`, `ask_transactional_agent`) + `memory_tool` (de `memory/store.py`, ya lista con su schema `MEMORY_TOOL_SCHEMA`). Cada herramienta exige un parámetro `justification`.
+1. `agents/orchestrator.py` – `Orchestrator` con `MODELS.orchestrator` (`gemini-3.8-flash`, `thinking="high"`), usando `common.llm.run_tools(...)`.
+   - Expone al modelo **una herramienta por agente** (`ask_notes_agent`, `ask_web_agent`, `ask_summarizer_agent`, `ask_transactional_agent`) + `memory_tool` (de `memory/store.py`, ya lista con su schema `MEMORY_TOOL_SCHEMA`). Cada herramienta exige un parámetro `justification`.
    - Cada llamada a un agente se convierte en `A2ATask` y va por `registry.dispatch(...)` (crear el registry con `AgentRegistry(call_logger=MemoryStore().log_agent_call)`).
    - Por pregunta: `store.ensure_session(...)`, `history = store.session_window(session_id)` (memoria temporal), guardar pregunta y respuesta con `store.add_message(...)` (indicando el `agent` que respondió).
    - Reglas en el system prompt: apuntes → RAG; web **sólo** si el usuario lo pide explícitamente o se justifica; transacciones → Transaccional; preguntas sobre "lo que pregunté antes" → `memory_tool`; nunca responder temas del curso sin evidencia del RAG.
    - Devuelve respuesta final + lista de agentes/herramientas usadas + fuentes (para mostrarlas en la UI).
-2. `agents/web_search_agent.py` – `WebSearchAgent(BaseAgent)` (`MODELS.medium`) usando la herramienta de servidor de Anthropic `{"type": "web_search_20260209", "name": "web_search", "max_uses": 3}`; devolver URLs como `Source(kind="web")`.
-3. `agents/summarizer_agent.py` – `SummarizerAgent(BaseAgent)` con `MODELS.cheap` (`claude-haiku-5-5`): resume conversaciones (`store.session_questions` / `session_window`), resultados de búsqueda o respuestas largas; al resumir una sesión guarda con `store.save_session_summary(...)`.
+2. `agents/web_search_agent.py` – `WebSearchAgent(BaseAgent)` (`MODELS.medium`). **Ojo:** la búsqueda integrada de Google en Gemini 3 *no* está en el plan gratuito, así que usar una API de búsqueda gratuita como herramienta propia (`web_search_tool(query)` decorada con `@observe(as_type="tool")`): `ddgs` (DuckDuckGo, sin llave) o Tavily (1000 búsquedas/mes gratis). El agente resume los resultados y devuelve las URLs como `Source(kind="web")`.
+3. `agents/summarizer_agent.py` – `SummarizerAgent(BaseAgent)` con `MODELS.cheap` (`gemini-3.1-flash-lite`): resume conversaciones (`store.session_questions` / `session_window`), resultados de búsqueda o respuestas largas; al resumir una sesión guarda con `store.save_session_summary(...)`.
 4. **Langfuse:** crear proyecto en Langfuse Cloud, poner llaves en `.env`. En el punto de entrada envolver cada pregunta con `with trace_attributes(user_id=..., session_id=..., tags=[...])` y decorar `Orchestrator.answer` con `@observe(name="assistant-question")`. Verificar que una traza muestre: entrada, agente, herramientas, fragmentos RAG, llamadas MCP, llamadas al LLM, latencia, errores y costo. **Capturas** para el informe.
 5. `app/streamlit_app.py` – chat con: selector/creación de sesión (`user_id` fijo para la demo), panel lateral con agentes invocados, fuentes (apuntes/web/MCP) y enlace a la traza; botón "Resumir sesión".
 6. `scripts/export_agent_cards.py` – agregar las cards de Orquestador, Web y Resumidor.
@@ -86,7 +87,7 @@ registry.dispatch(A2ATask(receiver="NotesRAGAgent", skill="answer_from_notes",
 ```bash
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env            # poner ANTHROPIC_API_KEY (y llaves de Langfuse)
+copy .env.example .env            # poner GEMINI_API_KEY (y llaves de Langfuse)
 docker compose up -d db           # requiere Docker Desktop
 python -m db.seed
 pytest -q

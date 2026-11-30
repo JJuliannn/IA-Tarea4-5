@@ -1,5 +1,5 @@
 # Núcleo (Persona 1)
-anthropic>=2.14
+google-genai>=3.6
 mcp>=2.3,<3
 psycopg[binary]>=3.2
 pydantic>=2.7

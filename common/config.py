@@ -24,9 +24,10 @@ def _env(name: str, default: str | None = None) -> str:
 
 @dataclass(frozen=True)
 class Models:
-    orchestrator: str = _env("MODEL_ORCHESTRATOR", "claude-opus-5-5")
-    medium: str = _env("MODEL_MEDIUM", "claude-sonnet-5-5")
-    cheap: str = _env("MODEL_CHEAP", "claude-haiku-5-5")
+    # Modelos de Google Gemini disponibles en el plan GRATUITO (nov-2026). Los Pro no tienen cuota gratis.
+    orchestrator: str = _env("MODEL_ORCHESTRATOR", "gemini-3.8-flash")    # el más fuerte gratuito
+    medium: str = _env("MODEL_MEDIUM", "gemini-3.5-flash-lite")           # RAG, Web, Transaccional
+    cheap: str = _env("MODEL_CHEAP", "gemini-3.1-flash-lite")             # Resumidor
 
 
 MODELS = Models()

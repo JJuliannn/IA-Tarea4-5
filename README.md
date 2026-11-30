@@ -17,7 +17,7 @@ tests/         pruebas de reglas de seguridad
 ```bash
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env               # completar ANTHROPIC_API_KEY y Langfuse
+copy .env.example .env               # completar GEMINI_API_KEY y Langfuse
 docker compose up -d db adminer      # Postgres en :5433, Adminer en http://localhost:8081
 python -m db.seed                    # --reset para regenerar
 pytest -q

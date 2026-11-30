@@ -1,7 +1,7 @@
 """Agente Transaccional (modelo medio). Consulta la BD ficticia ÚNICAMENTE a través del MCP Server.
 
 No importa psycopg ni conoce credenciales de la BD transaccional: lanza `python -m mcp_server.server`
-por stdio, descubre sus herramientas (list_tools) y deja que Claude decida cuáles invocar.
+por stdio, descubre sus herramientas (list_tools) y deja que el LLM (Gemini) decida cuáles invocar.
 Los campos de contexto (agent_name, session_id, trace_id) los inyecta el agente, no el modelo,
 para que la auditoría del MCP no pueda ser falseada por el LLM.
 """
@@ -17,7 +17,7 @@ from mcp import Client, StdioServerParameters
 
 from common.config import MODELS, ROOT_DIR
 from common.contracts import A2AResult, A2ATask, AgentCard, BaseAgent, Skill, Source
-from common.llm import chat, text_of
+from common.llm import arun_tools
 from common.tracing import current_trace_id, observe, update_span
 
 AGENT_NAME = "TransactionalAgent"
@@ -117,40 +117,33 @@ class TransactionalAgent(BaseAgent):
         user_msg = query if not context else f"Contexto de la conversación:\n{context}\n\nSolicitud: {query}"
         if task.skill == "create_fraud_case":
             user_msg += "\n\n(El orquestador autoriza crear un caso de fraude si los datos lo justifican.)"
-        messages: list[dict] = [{"role": "user", "content": user_msg}]
         tool_calls: list[dict] = []
-        usage = {"model": MODELS.medium, "input_tokens": 0, "output_tokens": 0}
-        rejected = False
 
         async with Client(self._server) as mcp:
             tools = [_tool_schema(t) for t in (await mcp.list_tools()).tools]
-            resp = None
-            for _ in range(MAX_STEPS):
-                resp = chat(model=MODELS.medium, system=SYSTEM.format(today=date.today().isoformat()),
-                            messages=messages, tools=tools, effort="medium", agent=AGENT_NAME)
-                usage["input_tokens"] += resp.usage.input_tokens
-                usage["output_tokens"] += resp.usage.output_tokens
-                if resp.stop_reason != "tool_use":
-                    break
-                messages.append({"role": "assistant", "content": resp.content})
-                results = []
-                for block in [b for b in resp.content if b.type == "tool_use"]:
-                    args = dict(block.input) | {"agent_name": AGENT_NAME, "session_id": task.session_id,
-                                                "trace_id": trace_id}
-                    payload = await self._call_mcp(mcp, block.name, args)
-                    rejected |= payload.get("status") == "rejected"
-                    tool_calls.append({"tool": f"mcp:{block.name}", "arguments": block.input,
-                                       "status": payload.get("status"), "message": payload.get("message"),
-                                       "row_count": payload.get("row_count"), "data_used": payload.get("data_used"),
-                                       "rules_applied": payload.get("rules_applied")})
-                    results.append({"type": "tool_result", "tool_use_id": block.id,
-                                    "content": json.dumps(payload, ensure_ascii=False, default=str),
-                                    "is_error": payload.get("status") == "error"})
-                messages.append({"role": "user", "content": results})
 
-        answer = text_of(resp) if resp is not None else ""
-        if resp is not None and resp.stop_reason == "refusal":
-            answer = answer or "La solicitud fue rechazada por las políticas de seguridad del modelo."
+            async def executor(name: str, model_args: dict) -> dict:
+                # el contexto de auditoría lo pone el agente, nunca el modelo
+                args = {k: v for k, v in model_args.items() if k not in _INJECTED}
+                args |= {"agent_name": AGENT_NAME, "session_id": task.session_id, "trace_id": trace_id}
+                payload = await self._call_mcp(mcp, name, args)
+                tool_calls.append({"tool": f"mcp:{name}", "arguments": model_args,
+                                   "status": payload.get("status"), "message": payload.get("message"),
+                                   "row_count": payload.get("row_count"), "data_used": payload.get("data_used"),
+                                   "rules_applied": payload.get("rules_applied")})
+                return payload
+
+            res = await arun_tools(model=MODELS.medium, system=SYSTEM.format(today=date.today().isoformat()),
+                                   messages=[{"role": "user", "content": user_msg}], tools=tools,
+                                   executor=executor, max_steps=MAX_STEPS, agent=AGENT_NAME)
+
+        answer = res.text
+        if res.blocked:
+            answer = answer or "La solicitud fue bloqueada por los filtros de seguridad del modelo."
+        elif not answer:
+            answer = "No pude completar la consulta dentro del límite de pasos permitidos."
+        usage = {"model": res.model, **res.usage}
+        rejected = any(c["status"] == "rejected" for c in tool_calls)
         status = "completed"
         if rejected and not any(c["status"] == "ok" for c in tool_calls):
             status = "rejected"
