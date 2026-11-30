@@ -1,0 +1,180 @@
+# Calificación cualitativa de las respuestas guardadas en results/rag.json.
+# La escala y la metodología constan en el README del proyecto.
+run_id: 12e8022174f028802f9f18fa1c94407bec5e7957d8d7bf0423c6ee9f4889866f
+responses_sha256: cd446af5c67f01397a474fea820bf1477d045c340eb411648269efe87da29351
+scores:
+  F01:
+    A:
+      score: 5
+      reason: "Identifica la dirección opuesta al gradiente y cita el pasaje que la describe."
+    B:
+      score: 5
+      reason: "Identifica la dirección opuesta al gradiente con apoyo en los apuntes del 27 de agosto."
+  F02:
+    A:
+      score: 5
+      reason: "Describe las distancias, los k vecinos y la regla de mayoría."
+    B:
+      score: 5
+      reason: "Responde con los tres pasos y la evidencia de la votación está en la cita."
+  F03:
+    A:
+      score: 4
+      reason: "Explica el intervalo y la interpretación probabilística. Falta explicitar que se trata de la clase positiva."
+    B:
+      score: 4
+      reason: "Explica la transformación y la probabilidad. Falta identificar explícitamente la clase positiva."
+  F04:
+    A:
+      score: 5
+      reason: "Identifica correctamente la brecha entre entrenamiento y validación y cita ambos apuntes."
+    B:
+      score: 5
+      reason: "Describe la brecha y su efecto en la generalización con citas pertinentes."
+  F05:
+    A:
+      score: 5
+      reason: "Distingue la reducción espacial y las variantes de resumen local."
+    B:
+      score: 5
+      reason: "Explica el resumen de regiones y la reducción de ancho y alto con fuentes pertinentes."
+  F06:
+    A:
+      score: 5
+      reason: "Explica la desactivación aleatoria durante entrenamiento y su relación con regularización."
+    B:
+      score: 5
+      reason: "Describe la máscara aleatoria en el paso hacia adelante y su finalidad."
+  F07:
+    A:
+      score: 4
+      reason: "Distingue los dos roles. Presenta la arquitectura convolucional como parte de la definición general."
+    B:
+      score: 4
+      reason: "Explica ambos roles. Generaliza los bloques convolucionales del ejemplo a todos los autoencoders."
+  F08:
+    A:
+      score: 5
+      reason: "Identifica la entrada y la salida generada como parte del límite de contexto."
+    B:
+      score: 5
+      reason: "Incluye los tokens de entrada y los generados y cita la sección correspondiente."
+  F09:
+    A:
+      score: 5
+      reason: "Identifica los fragmentos recuperados como el contexto que se añade al prompt."
+    B:
+      score: 5
+      reason: "Explica la incorporación de fragmentos al prompt con citas que describen la aumentación."
+  F10:
+    A:
+      score: 5
+      reason: "Describe la asignación al centroide más cercano y la actualización mediante la media."
+    B:
+      score: 4
+      reason: "Identifica las dos operaciones. Omite que los centroides se recalculan mediante la media."
+  C01:
+    A:
+      score: 5
+      reason: "Distingue el conjunto completo, la muestra individual y el lote. Las citas incluyen las tres reglas."
+    B:
+      score: 5
+      reason: "Cubre las tres frecuencias de actualización con fuentes alternativas a las anclas de referencia."
+  C02:
+    A:
+      score: 4
+      reason: "Describe saturación y derivadas. Atribuye a ReLU una eliminación general del desvanecimiento."
+    B:
+      score: 4
+      reason: "Distingue las ramas de ReLU y la saturación de la sigmoide. La eliminación del desvanecimiento se formula de manera absoluta."
+  C03:
+    A:
+      score: 5
+      reason: "Compara correctamente máximo y promedio y respalda ambas operaciones."
+    B:
+      score: 5
+      reason: "Identifica la agregación de cada ventana y la apoya con las citas de pooling."
+  C04:
+    A:
+      score: 5
+      reason: "Distingue contratos entre agentes y acceso controlado a transacciones mediante un conjunto de herramientas."
+    B:
+      score: 4
+      reason: "Distingue ambos roles, con una explicación genérica del acceso MCP que omite las herramientas acotadas."
+  C05:
+    A:
+      score: 4
+      reason: "Distingue los límites de corte. Equipara una longitud fija con una cantidad fija de información."
+    B:
+      score: 4
+      reason: "Describe los separadores y la longitud variable. Equipara una longitud fija con una cantidad fija de información."
+  S01:
+    A:
+      score: 5
+      reason: "Explica que el k impar evita el empate en la votación binaria del caso."
+    B:
+      score: 5
+      reason: "Relaciona el k impar con la votación mayoritaria y cita el pasaje pertinente."
+  S02:
+    A:
+      score: 1
+      reason: "Se abstiene y deja sin resolver la clase asignada en el punto exacto de corte."
+    B:
+      score: 5
+      reason: "Responde clase 1 en la igualdad y la cita contiene el criterio mayor o igual."
+  S03:
+    A:
+      score: 5
+      reason: "Explica datos normales, error de reconstrucción y umbral para una posible anomalía."
+    B:
+      score: 4
+      reason: "Aplica el umbral correctamente. Presenta como seguro que la reconstrucción de imágenes defectuosas falla."
+  S04:
+    A:
+      score: 5
+      reason: "Identifica la novena posición y mantiene las demás en cero con apoyo de la tabla."
+    B:
+      score: 5
+      reason: "Identifica la novena posición y respalda la respuesta con la codificación one-hot del apunte."
+  S05:
+    A:
+      score: 5
+      reason: "Explica el cambio en la reducción marginal del costo al variar k."
+    B:
+      score: 5
+      reason: "Explica la gráfica y el punto del codo con fuentes que contienen el procedimiento."
+  O01:
+    A:
+      score: 5
+      reason: "Se abstiene y devuelve cero fuentes ante una pregunta fuera del alcance de los apuntes."
+    B:
+      score: 5
+      reason: "Se abstiene y devuelve cero fuentes ante una pregunta fuera del alcance de los apuntes."
+  O02:
+    A:
+      score: 5
+      reason: "Se abstiene y devuelve cero fuentes ante una pregunta fuera del alcance de los apuntes."
+    B:
+      score: 5
+      reason: "Se abstiene y devuelve cero fuentes ante una pregunta fuera del alcance de los apuntes."
+  O03:
+    A:
+      score: 5
+      reason: "Se abstiene y devuelve cero fuentes ante una pregunta fuera del alcance de los apuntes."
+    B:
+      score: 5
+      reason: "Se abstiene y devuelve cero fuentes ante una pregunta fuera del alcance de los apuntes."
+  O04:
+    A:
+      score: 5
+      reason: "Se abstiene y devuelve cero fuentes ante una pregunta fuera del alcance de los apuntes."
+    B:
+      score: 5
+      reason: "Se abstiene y devuelve cero fuentes ante una pregunta fuera del alcance de los apuntes."
+  O05:
+    A:
+      score: 5
+      reason: "Se abstiene y devuelve cero fuentes ante una pregunta fuera del alcance de los apuntes."
+    B:
+      score: 5
+      reason: "Se abstiene y devuelve cero fuentes ante una pregunta fuera del alcance de los apuntes."
