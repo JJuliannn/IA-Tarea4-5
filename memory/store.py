@@ -42,9 +42,12 @@ class MemoryStore:
     # ------------------------------------------------------------------ sesiones / mensajes
     def ensure_session(self, session_id: str, user_id: str, title: str | None = None) -> None:
         with self._conn() as c:
-            c.execute("INSERT INTO chat_sessions (session_id, user_id, title) VALUES (%s,%s,%s)"
-                      " ON CONFLICT (session_id) DO UPDATE SET last_activity = now()",
-                      (session_id, user_id, title))
+            result = c.execute("INSERT INTO chat_sessions (session_id, user_id, title) VALUES (%s,%s,%s)"
+                               " ON CONFLICT (session_id) DO UPDATE SET last_activity = now()"
+                               " WHERE chat_sessions.user_id = EXCLUDED.user_id",
+                               (session_id, user_id, title))
+            if result.rowcount == 0:
+                raise ValueError("La sesión pertenece a otro usuario.")
 
     def add_message(self, session_id: str, role: str, content: str, agent: str | None = None,
                     topics: list[str] | None = None, metadata: dict | None = None) -> int:
@@ -57,6 +60,16 @@ class MemoryStore:
                       " title = coalesce(title, left(%s, 80)) WHERE session_id = %s",
                       (content if role == "user" else None, session_id))
         return row["id"]
+
+    def add_turn(self, session_id: str, question: str, answer: str, agent: str) -> None:
+        """Guarda las dos partes del turno en una sola transacción."""
+        with self._conn() as c, c.transaction():
+            c.execute("UPDATE chat_sessions SET last_activity = now(),"
+                      " title = coalesce(title, left(%s, 80)) WHERE session_id = %s",
+                      (question, session_id))
+            c.execute("INSERT INTO chat_messages (session_id, role, content, agent)"
+                      " VALUES (%s, 'user', %s, NULL), (%s, 'assistant', %s, %s)",
+                      (session_id, question, session_id, answer, agent))
 
     def session_window(self, session_id: str, max_turns: int = 10) -> list[dict]:
         """Memoria temporal: últimos `max_turns` pares usuario/asistente, en formato Messages API."""

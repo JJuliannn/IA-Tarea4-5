@@ -7,7 +7,7 @@ Curso de Inteligencia Artificial – TEC. Ver [PLAN_EQUIPO.md](PLAN_EQUIPO.md) p
 common/        config, contratos A2A (AgentCard/A2ATask/A2AResult/AgentRegistry), wrapper LLM, tracing Langfuse
 db/            init/*.sql (esquema + roles + reglas) y seed.py (datos ficticios)
 mcp_server/    MCP Server "fintrack-mcp" (herramientas controladas) + security.py (reglas)
-agents/        transactional_agent.py (+ rag_agent, web_search_agent, summarizer_agent, orchestrator)
+agents/        orquestador, RAG, búsqueda web, resumidor y transaccional
 memory/        MemoryStore (memoria de sesión + histórica) y memory_tool
 rag/           ingesta, limpieza, segmentación A/B e indexación de apuntes
 agent_cards/   contratos A2A exportados en JSON
@@ -50,6 +50,30 @@ con 768 dimensiones y distancia coseno. La primera ejecución descarga aproximad
 1,1 GB de pesos en `data/models/`. Chroma persiste las colecciones en `data/chroma/`.
 Al reconstruir, el indexador reutiliza una compilación completa del mismo corpus
 y elimina los fragmentos obsoletos si cambian los apuntes o sus metadatos.
+
+### Preguntar desde la terminal
+
+Con las dependencias instaladas, configurá `GEMINI_API_KEY` en `.env` y prepará
+la base de memoria y el índice de apuntes. Podés conservar `apuntes-demo` como
+ID de sesión para que la segunda pregunta use el contexto de la primera.
+
+```powershell
+docker compose up -d --wait db
+python -m db.seed
+python -m rag.index --device cpu
+python -m agents.orchestrator --session-id apuntes-demo "¿Qué es el descenso del gradiente?"
+python -m agents.orchestrator --session-id apuntes-demo "¿Y qué pasa si la tasa de aprendizaje es demasiado alta?"
+python -m agents.orchestrator --session-id apuntes-demo "¿Qué te pregunté anteriormente sobre descenso del gradiente?"
+python -m agents.orchestrator --session-id apuntes-demo "Resumí esta sesión."
+python -m agents.orchestrator --session-id web-demo "Buscá en el sitio oficial de Python la página de Python 3.14.0. ¿En qué fecha se publicó?"
+python -m agents.orchestrator --session-id mcp-demo "Dame un resumen de riesgo del cliente ficticio CUST-000012."
+```
+
+La terminal muestra la respuesta con citas, el agente consultado y la
+justificación de la delegación. El turno y la llamada al agente quedan en
+Postgres. Si configuraste Langfuse, también se muestra el ID de la traza.
+La búsqueda pública usa [DDGS](https://github.com/deedy5/ddgs). Las fichas de
+los agentes se regeneran con `python -m scripts.export_agent_cards`.
 
 ### Consulta de los apuntes
 

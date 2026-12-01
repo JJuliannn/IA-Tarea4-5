@@ -1,0 +1,48 @@
+{
+  "agent_name": "WebSearchAgent",
+  "description": "Busca información pública y responde con enlaces a las fuentes usadas.",
+  "role": "Especialista en búsqueda web.",
+  "model": "gemini-3.5-flash-lite",
+  "skills": [
+    {
+      "name": "answer_from_web",
+      "description": "Busca resultados web y responde con citas."
+    }
+  ],
+  "allowed_tools": [
+    "web_search_tool"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Términos de búsqueda pública."
+      },
+      "question": {
+        "type": "string",
+        "description": "Pregunta original del usuario si difiere de los términos de búsqueda."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "description": "A2AResult con respuesta y fuentes web."
+  },
+  "restrictions": [
+    "Usa resultados públicos como evidencia y cita sus URLs.",
+    "Declara insuficiencia si los resultados no permiten responder."
+  ],
+  "example_call": {
+    "receiver": "WebSearchAgent",
+    "skill": "answer_from_web",
+    "justification": "El usuario pidió una fuente oficial.",
+    "input": {
+      "query": "¿Qué significa el código HTTP 429 según el RFC 6585?"
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,47 @@
+{
+  "agent_name": "SummarizerAgent",
+  "description": "Resume sesiones, resultados de búsqueda y respuestas largas.",
+  "role": "Sintetiza contenido con un modelo económico y conserva los resúmenes de sesión.",
+  "model": "gemini-3.1-flash-lite",
+  "skills": [
+    {
+      "name": "summarize_session",
+      "description": "Resume la sesión actual y guarda el resultado."
+    },
+    {
+      "name": "summarize_text",
+      "description": "Resume el texto proporcionado."
+    }
+  ],
+  "allowed_tools": [
+    "memory.session_questions",
+    "memory.session_window",
+    "memory.save_session_summary"
+  ],
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string"
+      }
+    },
+    "description": "Para resumir texto se requiere text. Para la sesión se usan los IDs de A2ATask."
+  },
+  "output_schema": {
+    "type": "object",
+    "description": "A2AResult con el resumen y los datos usados."
+  },
+  "restrictions": [
+    "Resume únicamente el contenido proporcionado.",
+    "Guarda el resumen de sesión solo para el usuario dueño de la sesión."
+  ],
+  "example_call": {
+    "receiver": "SummarizerAgent",
+    "skill": "summarize_session",
+    "justification": "El usuario pidió resumir la sesión.",
+    "user_id": "demo",
+    "session_id": "sesion-demo",
+    "input": {}
+  },
+  "version": "1.0"
+}

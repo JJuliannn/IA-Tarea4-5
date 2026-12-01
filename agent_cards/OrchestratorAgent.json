@@ -1,0 +1,54 @@
+{
+  "agent_name": "OrchestratorAgent",
+  "description": "Coordina agentes especializados y consulta la memoria del usuario.",
+  "role": "Punto de entrada de la conversación multi-agente.",
+  "model": "gemini-3.8-flash",
+  "skills": [
+    {
+      "name": "answer",
+      "description": "Procesa una pregunta dentro de una sesión."
+    }
+  ],
+  "allowed_tools": [
+    "ask_notes_agent",
+    "ask_web_agent",
+    "ask_transactional_agent",
+    "ask_summarizer_agent",
+    "memory_tool"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "question",
+      "user_id",
+      "session_id"
+    ],
+    "properties": {
+      "question": {
+        "type": "string"
+      },
+      "user_id": {
+        "type": "string"
+      },
+      "session_id": {
+        "type": "string"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "description": "OrchestratorAnswer con respuesta, agentes, fuentes y traza."
+  },
+  "restrictions": [
+    "Delega con A2ATask y una justificación.",
+    "Usa los apuntes como evidencia para temas del curso.",
+    "Usa la web solo ante solicitud explícita o necesidad justificada de información externa."
+  ],
+  "example_call": {
+    "skill": "answer",
+    "question": "¿Qué es el descenso del gradiente?",
+    "user_id": "demo",
+    "session_id": "apuntes-demo"
+  },
+  "version": "1.0"
+}

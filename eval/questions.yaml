@@ -309,3 +309,28 @@ questions:
     category: fuera_alcance
     query: "¿A qué hora sale el último tren de Lisboa a Oporto los domingos?"
     expected_answer: "Indicar que la evidencia recuperada no permite responder."
+
+  - id: W01
+    category: web
+    query: "Buscá en la web el RFC 6585 oficial y decime qué significa el código HTTP 429."
+    expected_answer: "Too Many Requests indica que el cliente superó el límite de solicitudes durante un intervalo. Citar https://www.rfc-editor.org/rfc/rfc6585.html#section-4 o https://datatracker.ietf.org/doc/html/rfc6585#section-4."
+
+  - id: W02
+    category: web
+    query: "Buscá en el sitio oficial de Python la página de Python 3.14.0. ¿En qué fecha se publicó?"
+    expected_answer: "El 7 de octubre de 2025. Citar https://www.python.org/downloads/release/python-3140/."
+
+  - id: W03
+    category: web
+    query: "Consultá en internet el manual oficial de Git. ¿Qué informa el comando git status?"
+    expected_answer: "Informa el estado del árbol de trabajo y del índice, incluidos cambios preparados, cambios sin preparar y archivos sin seguimiento. Citar https://git-scm.com/docs/git-status."
+
+  - id: W04
+    category: web
+    query: "Buscá en SQLite.org qué dice el proyecto sobre los derechos de uso del código de SQLite."
+    expected_answer: "El código original de SQLite está dedicado al dominio público. Citar https://sqlite.org/copyright.html."
+
+  - id: W05
+    category: web
+    query: "Buscá en el sitio del W3C cuáles son los cuatro principios de accesibilidad de WCAG."
+    expected_answer: "Perceptible, operable, comprensible y robusto. Citar https://www.w3.org/WAI/standards-guidelines/wcag/ o la recomendación WCAG del W3C."
