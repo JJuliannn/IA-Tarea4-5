@@ -1,0 +1,6 @@
+%=====================================================================
+% Aporte de la Persona 1 a la introducción (un solo párrafo, en negrita).
+% Se incluye con \input{secciones/introduccion_aporte_persona1}
+%=====================================================================
+
+\textbf{Un modelo de lenguaje actúa como agente cuando decide qué herramienta invocar y continúa razonando con su resultado~\cite{yao2023react,wang2024survey}, pero dar acceso a datos sensibles a esas herramientas lo expone a instrucciones maliciosas insertadas en el texto que procesa~\cite{greshake2023}, que con SQL libre pueden convertirse en inyecciones SQL~\cite{pedro2023}. Por eso se recomienda limitar la funcionalidad y los permisos de las herramientas~\cite{owasp2025llm}. El Model Context Protocol (MCP) estandariza cómo un servidor publica herramientas con su esquema de entrada para que el modelo las descubra e invoque~\cite{anthropic2024mcp,mcpspec}, y lo usamos para consultar una base transaccional ficticia sin SQL arbitrario, con reglas de seguridad y auditoría. Como el modelo no conserva estado entre llamadas, también añadimos una memoria externa de sesión e histórica~\cite{zhang2024memory,packer2023memgpt}.}

@@ -1,0 +1,100 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[spanish]{babel}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=ieee]{biblatex} % para las referencias
+\addbibresource{bibtex/bib/Referencias_persona1.bib}
+% \addbibresource{bibtex/bib/Referencias_persona2.bib}
+% \addbibresource{bibtex/bib/Referencias_persona3.bib}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{url}
+
+\graphicspath{{figuras/}}
+\renewcommand*{\bibfont}{\footnotesize}  % referencias en letra pequeña, como en los artículos IEEE
+\setlength{\emergencystretch}{1em}        % evita líneas muy estiradas con nombres en \texttt
+
+% Límite: el informe completo debe quedar en <= 6 páginas.
+% Presupuesto aproximado (páginas a dos columnas):
+%   Introducción 0,4 | Arquitectura 0,6 (con diagrama) | Agentes 0,5
+%   RAG y segmentación 0,9 | MCP 0,6 | Seguridad 0,5 | Memoria 0,35
+%   Observabilidad 0,4 | Evaluación 0,7 | Errores 0,3 | Conclusiones 0,2
+%   Reproducibilidad 0,1 | Referencias ~0,5
+% Regla del grupo: TODA afirmación (también en la introducción) lleva su referencia.
+
+\begin{document}
+
+\title{Sistema multi-agente con RAG, A2A, MCP y memoria para consultar los apuntes del curso de Inteligencia Artificial}
+
+\author{\IEEEauthorblockN{1\textsuperscript{er} Oscar Roni}
+\IEEEauthorblockA{\textit{Escuela de computación (of Aff.)} \\
+\textit{I.T.C.R. (of Aff.)}\\
+Cartago, Costa Rica \\}
+\and
+\IEEEauthorblockN{2\textsuperscript{do} José Brenes}
+\IEEEauthorblockA{\textit{Escuela de computación (of Aff.)} \\
+\textit{I.T.C.R. (of Aff.)}\\
+Cartago, Costa Rica \\}
+\and
+\IEEEauthorblockN{3\textsuperscript{er} Sebastián Calvo}
+\IEEEauthorblockA{\textit{Escuela de computación (of Aff.)} \\
+\textit{I.T.C.R. (of Aff.)}\\
+Cartago, Costa Rica \\}
+}
+
+\maketitle
+
+\begin{abstract}
+% Pendiente: se escribe al final, con los resultados de la evaluación.
+Pendiente.
+\end{abstract}
+
+\renewcommand\IEEEkeywordsname{Palabras clave}
+\begin{IEEEkeywords}
+sistemas multi-agente, generación aumentada por recuperación, Model Context Protocol, Agent2Agent, memoria conversacional, observabilidad
+\end{IEEEkeywords}
+
+\IEEEpeerreviewmaketitle
+
+\section{Introducción}
+\input{secciones/introduccion_aporte_persona1}
+% Pendiente: aporte de RAG (Persona 2), orquestación/observabilidad (Persona 3) y párrafo guía.
+
+\section{Arquitectura general}
+% Pendiente (Persona 3): diagrama de componentes y flujo de una consulta.
+Pendiente.
+
+\section{Diseño de agentes y responsabilidades}
+% Pendiente (Persona 3): orquestador, RAG, Web Search, Resumidor, Transaccional.
+Pendiente.
+\input{secciones/persona1_contratos}
+
+\section{Diseño del RAG y comparación de segmentación}
+% Pendiente (Persona 2).
+Pendiente.
+
+% ---- Secciones de la Persona 1: MCP, seguridad y memoria ----
+\input{secciones/persona1}
+
+\section{Observabilidad}
+% Pendiente (Persona 3): trazas de Langfuse con capturas.
+Pendiente.
+
+\section{Evaluación experimental}
+% Pendiente: resultados de las 35 preguntas (las 5 transaccionales y las de memoria, Persona 1).
+Pendiente.
+
+\section{Análisis de errores}
+Pendiente.
+
+\section{Conclusiones}
+Pendiente.
+
+% Pendiente: instrucciones breves de ejecución (reproducibilidad), según el README.
+
+\printbibliography
+
+\end{document}

@@ -1,0 +1,26 @@
+{
+  // Compilación del informe con LaTeX Workshop + MiKTeX, sin latexmk (no requiere Perl).
+  // Al guardar cualquier .tex compila informe/main.tex: pdflatex -> biber -> pdflatex x2.
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+  "latex-workshop.latex.search.rootFiles.include": ["informe/main.tex"],
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.recipes": [
+    { "name": "pdflatex -> biber -> pdflatex x2", "tools": ["pdflatex", "biber", "pdflatex", "pdflatex"] },
+    { "name": "pdflatex (rápido, sin bibliografía)", "tools": ["pdflatex"] }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-output-directory=%OUTDIR%", "%DOC%"]
+    },
+    {
+      "name": "biber",
+      "command": "biber",
+      "args": ["--input-directory=%OUTDIR%", "--output-directory=%OUTDIR%", "%DOCFILE%"]
+    }
+  ]
+}
