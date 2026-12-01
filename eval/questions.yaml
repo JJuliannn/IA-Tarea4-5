@@ -1,0 +1,311 @@
+# Preguntas y evidencia de referencia de Persona 2.
+# Los seguimientos usan retrieval_query en el experimento A/B.
+questions:
+  - id: F01
+    category: factual
+    query: "En descenso del gradiente, ¿en qué dirección se actualizan los parámetros?"
+    expected_answer: "Se da un paso en la dirección contraria al gradiente de la función de costo."
+    evidence:
+      - group: "dirección"
+        passages:
+          - file_name: 4_SEMANA_AI_20260827_1.pdf
+            page: 3
+            anchor: "corregir los parámetros en sentido contrario al gradiente"
+          - file_name: 4_SEMANA_AI_20260827_2.pdf
+            page: 3
+            anchor: "tomar un paso en la dirección contraria al gradiente"
+
+  - id: F02
+    category: factual
+    query: "¿Cómo decide KNN la etiqueta de una muestra nueva en clasificación?"
+    expected_answer: "Se seleccionan los k vecinos más cercanos y se asigna la etiqueta mayoritaria entre ellos."
+    evidence:
+      - group: "votación"
+        passages:
+          - file_name: 3_SEMANA_AI_20260820_1.pdf
+            page: 2
+            anchor: "seleccionando las k muestras más cercanas y asignando la etiqueta que resulte mayoritaria entre ellas"
+
+  - id: F03
+    category: factual
+    query: "¿Qué hace la función sigmoide con la salida lineal en regresión logística binaria?"
+    expected_answer: "Transforma la combinación lineal en un valor entre 0 y 1 interpretable como probabilidad de la clase positiva."
+    evidence:
+      - group: "probabilidad"
+        passages:
+          - file_name: 6_SEMANA_AI_20260910_1.pdf
+            page: 1
+            anchor: "la sigmoide tiene forma de S y transforma la salida lineal en un valor entre 0 y 1"
+
+  - id: F04
+    category: factual
+    query: "¿Qué patrón de errores entre entrenamiento y validación indica sobreajuste?"
+    expected_answer: "El error de entrenamiento es bajo y el de validación es considerablemente mayor, lo cual indica mala generalización."
+    evidence:
+      - group: "brecha de validación"
+        passages:
+          - file_name: 5_SEMANA_AI_20260903_2.pdf
+            page: 3
+            anchor: "bajo en el conjunto de entrenamiento, pero presenta un error significativamente mayor en el conjunto de validación"
+
+  - id: F05
+    category: factual
+    query: "¿Para qué se aplica pooling a los mapas de características de una CNN?"
+    expected_answer: "Para reducir el tamaño espacial de los mapas de características resumiendo regiones locales."
+    evidence:
+      - group: "reducción espacial"
+        passages:
+          - file_name: 11_SEMANA_AI_20261015_1.pdf
+            page: 1
+            anchor: "reducir el tamaño de los mapas de características"
+          - file_name: 11_SEMANA_AI_20261015_2.pdf
+            page: 2
+            anchor: "la imagen se reduce a la mitad"
+
+  - id: F06
+    category: factual
+    query: "¿Qué hace dropout durante el entrenamiento de una red neuronal?"
+    expected_answer: "Desactiva aleatoriamente una proporción de neuronas durante la pasada hacia adelante del entrenamiento."
+    evidence:
+      - group: "máscara aleatoria"
+        passages:
+          - file_name: 12_Semana_AI_20261022_1.pdf
+            page: 2
+            anchor: "Dropout apaga aleatoriamente un porcentaje de neuronas"
+
+  - id: F07
+    category: factual
+    query: "¿Qué papel tienen el encoder y el decoder en un autoencoder?"
+    expected_answer: "El encoder lleva la entrada a una representación latente y el decoder intenta reconstruir la entrada a partir de ella."
+    evidence:
+      - group: "codificación y reconstrucción"
+        passages:
+          - file_name: 13_SEMANA_AI_20261027_3.pdf
+            page: 2
+            anchor: "transforma la imagen en una representación útil y el decoder"
+          - file_name: 13_SEMANA_AI_20261027_2.pdf
+            page: 2
+            anchor: "el encoder comprime la entrada x en el vector latente z y el decoder reconstruye"
+
+  - id: F08
+    category: factual
+    query: "¿Qué cuenta dentro de la ventana de contexto de un modelo de lenguaje durante la inferencia?"
+    expected_answer: "Cuenta los tokens de entrada y los tokens generados hasta ese momento."
+    evidence:
+      - group: "tokens de entrada y salida"
+        passages:
+          - file_name: 15_SEMANA_AI_20261110_2.pdf
+            page: 3
+            anchor: "incluye la entrada y los tokens generados hasta el momento"
+
+  - id: F09
+    category: factual
+    query: "En RAG, ¿qué se añade al prompt antes de generar la respuesta?"
+    expected_answer: "Se añaden como contexto los fragmentos relevantes recuperados del corpus documental."
+    evidence:
+      - group: "aumentación del prompt"
+        passages:
+          - file_name: 15_SEMANA_AI_20261211_3.pdf
+            page: 3
+            anchor: "Los fragmentos recuperados se inyectan en el prompt como contexto"
+          - file_name: 15_SEMANA_AI_20261110_2.pdf
+            page: 3
+            anchor: "inyecta conocimiento externo relevante en el momento de la consulta"
+
+  - id: F10
+    category: factual
+    query: "¿Qué dos operaciones repite K-means sobre las muestras y los centroides hasta converger?"
+    expected_answer: "Asigna cada muestra al centroide más cercano y recalcula cada centroide como la media de su grupo."
+    evidence:
+      - group: "asignación y actualización"
+        passages:
+          - file_name: 16_SEMANA_AI_20261117_3.pdf
+            page: 3
+            anchor: "asignar muestras al centroide más cercano y recalcular centroides hasta converger"
+          - file_name: 16_SEMANA_AI_20261117_3.pdf
+            page: 2
+            anchor: "centroide más cercano. 4. Se recalcula la posición de cada centroide como el promedio"
+
+  - id: C01
+    category: comparacion
+    query: "¿En qué momento se actualizan los parámetros en batch, estocástico y mini-batch gradient descent?"
+    expected_answer: "Batch actualiza tras el conjunto completo. SGD actualiza con cada muestra. Mini-batch actualiza tras cada subconjunto."
+    evidence:
+      - group: "batch"
+        passages:
+          - file_name: 5_SEMANA_AI_20260903_1.pdf
+            page: 1
+            anchor: "una vez recorrido todo el conjunto de datos, se procede a actualizar los parámetros"
+      - group: "estocástico"
+        passages:
+          - file_name: 5_SEMANA_AI_20260903_1.pdf
+            page: 1
+            anchor: "actualizar los parámetros w,b por cada muestra"
+      - group: "mini-batch"
+        passages:
+          - file_name: 5_SEMANA_AI_20260903_1.pdf
+            page: 2
+            anchor: "Divide el conjunto de datos en subconjuntos y con cada uno de ellos procede a calcular el error"
+
+  - id: C02
+    category: comparacion
+    query: "¿En qué se diferencian sigmoide y ReLU respecto a saturación y gradiente?"
+    expected_answer: "La sigmoide se satura en los dos extremos. En ReLU la pendiente es uno para entradas positivas y cero en la rama negativa."
+    evidence:
+      - group: "sigmoide"
+        passages:
+          - file_name: 10_SEMANA_AI_20261008_3.pdf
+            page: 2
+            anchor: "Sigmoide Salida en (0,1) Saturación en ambos extremos"
+      - group: "ReLU"
+        passages:
+          - file_name: 10_SEMANA_AI_20261008_3.pdf
+            page: 2
+            anchor: "ReLU Pendiente 1 para z >0 Rama negativa con gradiente 0"
+
+  - id: C03
+    category: comparacion
+    query: "¿Qué diferencia hay entre max pooling y average pooling al resumir una ventana?"
+    expected_answer: "Max pooling conserva el valor máximo y average pooling usa el promedio de los valores de la ventana."
+    evidence:
+      - group: "máximo"
+        passages:
+          - file_name: 11_SEMANA_AI_20261015_1.pdf
+            page: 1
+            anchor: "conserva el valor máximo de la ventana"
+          - file_name: 11_SEMANA_AI_20261015_2.pdf
+            page: 2
+            anchor: "se conserva solo el valor máximo"
+      - group: "promedio"
+        passages:
+          - file_name: 11_SEMANA_AI_20261015_1.pdf
+            page: 2
+            anchor: "Average pooling: conserva el promedio"
+          - file_name: 11_SEMANA_AI_20261015_2.pdf
+            page: 2
+            anchor: "guarda el promedio del bloque"
+
+  - id: C04
+    category: comparacion
+    query: "En el sistema multiagente visto en clase, ¿qué función cumplen A2A y MCP?"
+    expected_answer: "A2A guía la comunicación entre agentes mediante contratos. MCP expone herramientas acotadas para consultar la base transaccional ficticia."
+    evidence:
+      - group: "contratos A2A"
+        passages:
+          - file_name: 15_SEMANA_AI_20261211_3.pdf
+            page: 2
+            anchor: "Cada agente declara un contrato formal: nombre, rol"
+      - group: "herramientas MCP"
+        passages:
+          - file_name: 15_SEMANA_AI_20261211_3.pdf
+            page: 2
+            anchor: "MCP no puede exponer SQL libre"
+          - file_name: 15_SEMANA_AI_20261112_1.pdf
+            page: 2
+            anchor: "MCP Server y base transaccional"
+
+  - id: C05
+    category: comparacion
+    query: "¿Cómo se diferencian la segmentación de tamaño fijo y la recursiva en los apuntes sobre RAG?"
+    expected_answer: "El tamaño fijo corta al alcanzar un presupuesto y puede partir oraciones. La recursiva respeta límites naturales dentro de un máximo, con tamaños variables."
+    evidence:
+      - group: "tamaño fijo"
+        passages:
+          - file_name: 15_SEMANA_AI_20261211_3.pdf
+            page: 3
+            anchor: "con tamaño fijo todos los vectores contienen la misma cantidad de información, pero las frases quedan cortadas"
+      - group: "recursiva"
+        passages:
+          - file_name: 15_SEMANA_AI_20261211_3.pdf
+            page: 3
+            anchor: "con la segmentación recursiva se fija un máximo y se respetan los límites de las oraciones"
+
+  - id: S01
+    category: seguimiento
+    query: "¿Y por qué conviene que sea impar?"
+    context: "Turno previo: ¿Qué determina k en KNN? k indica cuántos vecinos votan por la clase."
+    retrieval_query: "¿Por qué se recomienda que el número k de vecinos sea impar en la votación de un KNN binario?"
+    expected_answer: "Un k impar ayuda a evitar empates en la votación cuando hay dos clases. En multiclase todavía puede haber empates."
+    evidence:
+      - group: "empate"
+        passages:
+          - file_name: 3_SEMANA_AI_20260820_1.pdf
+            page: 2
+            anchor: "utilizar valores impares de k para evitar empates en la votación"
+
+  - id: S02
+    category: seguimiento
+    query: "¿Y qué clase asigna si el resultado es exactamente igual a ese umbral?"
+    context: "Turno previo: Consideramos un clasificador por regresión logística con umbral 0.5."
+    retrieval_query: "¿Qué clase asigna la regresión logística binaria cuando la probabilidad es exactamente igual al umbral 0.5?"
+    expected_answer: "Con la convención del apunte, una probabilidad igual a 0.5 se asigna a la clase 1."
+    evidence:
+      - group: "inclusión del umbral"
+        passages:
+          - file_name: 6_SEMANA_AI_20260910_1.pdf
+            page: 1
+            anchor: "un resultado mayor o igual se clasifica como 1 y uno menor se clasifica como 0"
+
+  - id: S03
+    category: seguimiento
+    query: "¿Y cómo lo usaría para decidir si una imagen es anómala?"
+    context: "Turno previo: Explicame qué es un autoencoder de imágenes."
+    retrieval_query: "¿Cómo se usa el error de reconstrucción de un autoencoder para marcar una imagen como anómala mediante un umbral?"
+    expected_answer: "Se forma el autoencoder con ejemplos normales, se mide el error de reconstrucción de la imagen y se señala como posible anomalía si supera un umbral."
+    evidence:
+      - group: "error y umbral"
+        passages:
+          - file_name: 13_SEMANA_AI_20261027_3.pdf
+            page: 3
+            anchor: "MSE entre imagen original y reconstruida. Luego se establece un umbral de tolerancia"
+
+  - id: S04
+    category: seguimiento
+    query: "¿Y si el dígito es ocho, qué posición vale uno?"
+    context: "Turno previo: Las salidas del clasificador MNIST se ordenan del dígito 0 al 9 y se representan con one-hot."
+    retrieval_query: "En MNIST con clases ordenadas de 0 a 9, ¿qué posición vale uno para el dígito ocho en el vector one-hot?"
+    expected_answer: "En un vector de diez posiciones ordenadas por dígitos de 0 a 9, vale 1 el índice 8, correspondiente a la novena posición. Las otras valen 0."
+    evidence:
+      - group: "codificación de clase"
+        passages:
+          - file_name: 8_SEMANA_AI_20260924_1.pdf
+            page: 2
+            anchor: "cada posición representa una clase y vale 1 en la clase correcta y 0 en las demás"
+
+  - id: S05
+    category: seguimiento
+    query: "¿Y cómo se escoge cuántos grupos usar?"
+    context: "Turno previo: Explicame qué hace K-means con las muestras de un conjunto de datos."
+    retrieval_query: "¿Cómo se escoge el número de clústers k de K-means usando el método del codo?"
+    expected_answer: "Se evalúa la varianza intragrupo para varios k y se escoge el codo, donde aumentar k empieza a aportar una reducción marginal menor."
+    evidence:
+      - group: "método del codo"
+        passages:
+          - file_name: 16_SEMANA_AI_20261117_3.pdf
+            page: 2
+            anchor: "el punto donde la gráfica forma un codo se toma como el k óptimo"
+
+  - id: O01
+    category: fuera_alcance
+    query: "¿Quién pintó La persistencia de la memoria?"
+    expected_answer: "Indicar que la evidencia recuperada no permite responder."
+
+  - id: O02
+    category: fuera_alcance
+    query: "¿Qué documentos necesito para renovar un pasaporte costarricense de persona adulta?"
+    expected_answer: "Indicar que la evidencia recuperada no permite responder."
+
+  - id: O03
+    category: fuera_alcance
+    query: "¿Cuáles son las tres leyes de la termodinámica y cómo se enuncian?"
+    expected_answer: "Indicar que la evidencia recuperada no permite responder."
+
+  - id: O04
+    category: fuera_alcance
+    query: "¿Cómo se prepara una salsa bechamel para cuatro personas?"
+    expected_answer: "Indicar que la evidencia recuperada no permite responder."
+
+  - id: O05
+    category: fuera_alcance
+    query: "¿A qué hora sale el último tren de Lisboa a Oporto los domingos?"
+    expected_answer: "Indicar que la evidencia recuperada no permite responder."

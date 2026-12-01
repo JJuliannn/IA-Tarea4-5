@@ -4,4 +4,6 @@ __pycache__/
 .env
 .pytest_cache/
 data/chroma/
+data/models/
+eval/results/*.lock
 *.log
