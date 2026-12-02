@@ -1,7 +1,7 @@
 \subsection{Recuperación y respuestas de los apuntes}
-Se anotaron 34 pasajes de referencia para 20 preguntas sobre los apuntes (10 factuales, 5 de comparación y 5 de seguimiento). Se añadieron cinco preguntas fuera del alcance. Cada variante respondió las mismas 25 preguntas con Gemini 3.5 Flash-Lite y recuperó hasta cinco pasajes. En los seguimientos se usó la pregunta ya reformulada y el contexto del turno previo para medir la recuperación con la referencia resuelta~\cite{equipo2026implementacion}.
+Se anotaron 34 pasajes de referencia para 20 preguntas sobre los apuntes (10 factuales, 5 de comparación y 5 de seguimiento). Se añadieron cinco preguntas fuera del alcance. Cada variante respondió las mismas 25 preguntas con Gemini 3.5 Flash-Lite y recuperó hasta cinco pasajes. En los seguimientos se usó la pregunta ya reformulada y el contexto del turno previo para medir la recuperación con la referencia resuelta.
 
-Hit@5 indica si alguno de los cinco primeros resultados contiene un documento o pasaje esperado. MRR@5 promedia el inverso de la posición del primer acierto, con valor cero si falta. Para medir la calidad, se revisó cada respuesta y sus citas contra lo esperado, en una escala de 1 a 5 según corrección, cobertura y respaldo. Las preguntas fuera de alcance se evaluaron por abstención~\cite{equipo2026implementacion}.
+Calculamos Hit@5 como la proporción de preguntas en que alguno de los cinco primeros resultados contiene un documento o pasaje anotado. MRR@5 promedia el inverso de la posición del primer acierto entre esos resultados y asigna cero si falta~\cite{voorhees1999trec}. Para medir la calidad, revisamos cada respuesta y sus citas en una escala de 1 a 5 según corrección, cobertura y respaldo. Las preguntas fuera de alcance se evaluaron por abstención.
 
 \begin{table}[!t]
 \centering
@@ -24,6 +24,6 @@ Tokens de salida & 3\,111 & 3\,319 \\
 \end{tabular}
 \end{table}
 
-En el Cuadro~\ref{tab:rag-eval}, A recuperó más evidencia anotada y B usó 62\,\% menos tokens de entrada, con una calificación similar. El costo estimado de las 50 respuestas fue de 0{,}041\,USD a partir del uso reportado y la tarifa del modelo~\cite{equipo2026implementacion,google2026precio}.
+En el Cuadro~\ref{tab:rag-eval}, A recuperó más evidencia anotada y B usó 62\,\% menos tokens de entrada, con una calificación similar. Estimamos un costo de 0{,}041\,USD para las 50 respuestas al aplicar la tarifa estándar del modelo a los tokens reportados~\cite{google2026precio}.
 
-El repositorio permite reconstruir los índices con \texttt{python -m rag.index} y recalcular las métricas con \texttt{python -m eval.run\_eval}, reutilizando las respuestas guardadas~\cite{equipo2026implementacion}.
+Los índices se pueden reconstruir con \texttt{python -m rag.index}. El comando \texttt{python -m eval.run\_eval} recalcula las métricas con las respuestas guardadas.

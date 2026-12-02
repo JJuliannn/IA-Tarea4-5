@@ -1,6 +1,6 @@
-Cada pregunta genera una observación raíz en Langfuse con la entrada, la respuesta y los identificadores de usuario y sesión. Las delegaciones y las llamadas a herramientas y a Gemini se registran como observaciones hijas. Gemini reporta el consumo de tokens y Langfuse estima el costo con las tarifas de su catálogo~\cite{langfuse2026conceptos,langfuse2026costos,equipo2026implementacion}.
+Registramos cada pregunta como una observación raíz en Langfuse con la entrada, la respuesta y los identificadores de usuario y sesión. Las delegaciones y las llamadas a herramientas y a Gemini quedan como observaciones hijas~\cite{langfuse2026conceptos}. Enviamos a Langfuse el consumo de tokens reportado por Gemini para que estime el costo con las tarifas de su catálogo~\cite{langfuse2026costos}.
 
-La Fig.~\ref{fig:langfuse} documenta una consulta que combinó apuntes y datos ficticios. El orquestador usó Gemini 3.5 Flash-Lite en esta prueba. La traza registró 11 observaciones, cuatro generaciones de Gemini, cinco fragmentos recuperados y una llamada MCP exitosa que devolvió una fila. La latencia total fue de 15{,}58\,s y el costo estimado fue de 0{,}00465\,USD~\cite{equipo2026implementacion}.
+La Fig.~\ref{fig:langfuse} documenta una consulta que combinó apuntes y datos ficticios. El orquestador usó Gemini 3.5 Flash-Lite en esta prueba. La traza registró 11 observaciones, cuatro generaciones de Gemini, cinco fragmentos recuperados y una llamada MCP exitosa que devolvió una fila. La latencia total fue de 15{,}58\,s y el costo estimado fue de 0{,}00465\,USD.
 
 \begin{figure*}[!t]
 \centering

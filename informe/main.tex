@@ -23,9 +23,9 @@
 % Presupuesto aproximado (páginas a dos columnas):
 %   Introducción 0,4 | Arquitectura 0,6 (con diagrama) | Agentes 0,5
 %   RAG y segmentación 0,9 | MCP 0,6 | Seguridad 0,5 | Memoria 0,35
-%   Observabilidad 0,4 | Evaluación 0,7 | Errores 0,3 | Conclusiones 0,2
+%   Observabilidad 0,4 | Evaluación 0,7 | Problemas y medidas 0,3 | Conclusiones 0,2
 %   Reproducibilidad 0,1 | Referencias ~0,5
-% Regla del grupo: TODA afirmación (también en la introducción) lleva su referencia.
+% Citar las afirmaciones externas y remitir a la evidencia propia cuando corresponda.
 
 \begin{document}
 
@@ -63,9 +63,7 @@ sistemas multi-agente, generación aumentada por recuperación, Model Context Pr
 \section{Introducción}
 \input{secciones/introduccion_aporte_persona1}
 
-Este trabajo integra consultas académicas y operativas en una misma aplicación. El desafío de diseño consiste en delegar cada parte de una pregunta y conservar el contexto y la evidencia que respaldan el resultado~\cite{equipo2026implementacion}.
-
-La generación aumentada por recuperación (RAG) aporta evidencia al modelo antes de que redacte su respuesta~\cite{lewis2020rag}. En este trabajo se comparan dos formas de dividir los apuntes para medir cómo influyen en la recuperación, las citas y el consumo de tokens~\cite{equipo2026implementacion}.
+El informe presenta primero la arquitectura y las responsabilidades de los agentes. Luego describe el diseño del RAG, las herramientas MCP, los controles de acceso, la memoria y la observabilidad. Finalmente, expone la evaluación experimental, los problemas observados y las medidas adoptadas, y cierra con las conclusiones.
 
 \section{Arquitectura general}
 \label{sec:arquitectura}
@@ -91,18 +89,22 @@ La generación aumentada por recuperación (RAG) aporta evidencia al modelo ante
 \input{secciones/persona2_evaluacion}
 % Pendiente: casos transaccionales y de memoria.
 \subsection{Búsqueda web}
-Se ejecutaron las cinco preguntas web del banco de evaluación. En la segunda corrida, tres respuestas incluyeron una fuente oficial (\texttt{W02}, \texttt{W04} y \texttt{W05}) y dos se abstuvieron. El criterio fue que la respuesta incluyera un enlace a una fuente oficial que respaldara la información solicitada. El repositorio conserva las respuestas y fuentes de ambas corridas~\cite{equipo2026implementacion}.
+Ejecutamos dos veces las cinco preguntas de búsqueda web (identificadas con \texttt{W}). Contamos como acierto cada respuesta que incluyó un enlace a una fuente oficial que respaldaba lo solicitado. En ambas corridas hubo tres aciertos y dos abstenciones.
 
-\section{Análisis de errores}
+\section{Problemas observados y medidas adoptadas}
 \input{secciones/persona2_errores}
 
 % Pendiente: análisis de los casos transaccionales.
-\textit{Búsqueda web.} En \texttt{W01}, la búsqueda no devolvió resultados. En \texttt{W03}, el agente recuperó siete resultados y consideró insuficientes sus extractos. La primera corrida obtuvo una fuente oficial para \texttt{W03}. Entre corridas cambiaron tanto la reformulación de la consulta como la selección de buscadores, lo que impide atribuir la diferencia a un solo factor~\cite{equipo2026implementacion}.
+\textit{Búsqueda web.} Para mejorar el acceso a fuentes oficiales, decidimos ajustar los términos de búsqueda y la selección de buscadores. En la segunda corrida, la pregunta sobre las pautas de accesibilidad web (\texttt{W05}) obtuvo una fuente oficial por primera vez. Para la pregunta sobre el código HTTP 429 (\texttt{W01}), la búsqueda siguió sin devolver resultados. Para la pregunta sobre \texttt{git status} (\texttt{W03}), el agente citó la documentación oficial en la primera corrida y se abstuvo en la segunda al juzgar insuficientes los extractos recuperados. Habría que probar cada cambio por separado para medir su efecto.
 
-\textit{Orquestación.} En la consulta combinada de la Fig.~\ref{fig:langfuse}, el agente transaccional recibió la pregunta completa y repitió parte de la explicación académica. Este caso sugiere limitar la entrada de cada agente a la parte que le corresponde y volver a ejecutar la prueba~\cite{equipo2026implementacion}.
+\textit{Orquestación.} En la consulta combinada de la Fig.~\ref{fig:langfuse}, la traza mostró que el agente transaccional recibió la pregunta completa y repitió parte de la explicación académica. Queda pendiente probar si enviar a cada agente solo la parte que le corresponde evita esa repetición.
 
 \section{Conclusiones}
-En el conjunto evaluado, las ventanas fijas recuperaron más evidencia anotada. La división por secciones necesitó un contexto de entrada más corto y obtuvo una calificación similar. Los casos de seguimiento muestran que conviene revisar tanto los pasajes recuperados como las respuestas y sus citas. La traza del sistema permite localizar en qué paso surgió cada diferencia~\cite{equipo2026implementacion}.
+Implementamos una aplicación que consulta apuntes y datos transaccionales ficticios desde una misma conversación. La prueba combinada mostró que el orquestador pudo reunir evidencia documental y el resultado de una llamada MCP en un turno. Las pruebas de acceso verificaron el enmascaramiento y el rechazo de operaciones fuera de las reglas (Cuadro~\ref{tab:verif}).
+
+En las 20 preguntas sobre los apuntes, las ventanas fijas recuperaron un documento anotado entre los cinco primeros resultados en el 90\,\% de los casos, frente al 85\,\% con la división por secciones. Esta última usó un 62\,\% menos de tokens de entrada y obtuvo una nota media similar (Cuadro~\ref{tab:rag-eval}). Las dos variantes se abstuvieron en las cinco preguntas fuera del corpus. La revisión manual permitió reconocer evidencia válida que las métricas automáticas pasaron por alto y detectar afirmaciones imprecisas aun cuando la respuesta incluía citas.
+
+Las trazas facilitaron el diagnóstico de problemas en la recuperación y la delegación. Queda por medir si ampliar las referencias anotadas cambia la comparación y si acotar las preguntas que recibe cada agente reduce las repeticiones en consultas mixtas.
 
 % Pendiente: instrucciones breves de ejecución (reproducibilidad), según el README.
 

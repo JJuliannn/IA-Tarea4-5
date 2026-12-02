@@ -1,6 +1,5 @@
 % Referencias citadas en las secciones de la Persona 1
 % (introducción-aporte, MCP Server, seguridad, memoria y contratos A2A).
-% Todas aparecen citadas en el texto. Al consolidar, unir con los .bib de las personas 2 y 3.
 
 % ---------------------------------------------------------------- Agentes y LLM
 @inproceedings{yao2023react,
@@ -35,18 +34,18 @@
 
 @online{google2026models,
   author  = {{Google}},
-  title   = {Gemini models -- Gemini API documentation},
+  title   = {{Gemini} 3.5 Flash-Lite},
   year    = {2026},
-  url     = {https://aistudio.google.com/docs/models},
-  urldate = {2026-11-29}
+  url     = {https://aistudio.google.com/docs/models/gemini-3.5-flash-lite},
+  urldate = {2026-12-02}
 }
 
 @online{google2026functions,
   author  = {{Google}},
-  title   = {Function calling with the Gemini API},
+  title   = {Function calling with the {Gemini API}},
   year    = {2026},
-  url     = {https://ai.google.dev/gemini-api/docs/function-calling},
-  urldate = {2026-11-29}
+  url     = {https://aistudio.google.com/docs/function-calling},
+  urldate = {2026-12-02}
 }
 
 % ---------------------------------------------------------------- MCP y A2A
@@ -60,10 +59,10 @@
 
 @online{mcpspec,
   author  = {{Model Context Protocol}},
-  title   = {Model Context Protocol Specification},
-  year    = {2025},
-  url     = {https://modelcontextprotocol.io/specification},
-  urldate = {2026-11-29}
+  title   = {{Model Context Protocol} Specification},
+  date    = {2025-11-25},
+  url     = {https://modelcontextprotocol.io/specification/2025-11-25},
+  urldate = {2026-12-02}
 }
 
 @online{mcppythonsdk,
@@ -85,8 +84,7 @@
 
 @online{a2aspec,
   author  = {{A2A Project}},
-  title   = {Agent2Agent ({A2A}) Protocol Specification},
-  year    = {2025},
+  title   = {{Agent2Agent} ({A2A}) Protocol Specification},
   url     = {https://a2a-protocol.org/latest/specification/},
   urldate = {2026-11-29}
 }
@@ -101,28 +99,26 @@
   doi       = {10.1145/3605764.3623985}
 }
 
-@misc{pedro2023,
-  author        = {Pedro, Rodrigo and Castro, Daniel and Carreira, Paulo and Santos, Nuno},
-  title         = {From Prompt Injections to {SQL} Injection Attacks: How Protected is Your {LLM}-Integrated Web Application?},
-  year          = {2023},
-  eprint        = {2308.01990},
-  archiveprefix = {arXiv},
-  primaryclass  = {cs.CR}
+@inproceedings{pedro2025,
+  author    = {Pedro, Rodrigo and Coimbra, Miguel E. and Castro, Daniel and Carreira, Paulo and Santos, Nuno},
+  title     = {Prompt-to-{SQL} Injections in {LLM}-Integrated Web Applications: Risks and Defenses},
+  booktitle = {Proc. IEEE/ACM 47th International Conference on Software Engineering (ICSE)},
+  year      = {2025},
+  doi       = {10.1109/ICSE55347.2025.00007}
 }
 
 @online{owasp2025llm,
   author  = {{OWASP Foundation}},
-  title   = {{OWASP} Top 10 for Large Language Model Applications 2025},
-  year    = {2024},
-  url     = {https://genai.owasp.org/llm-top-10/},
-  urldate = {2026-11-29}
+  title   = {{LLM06:2025} Excessive Agency},
+  url     = {https://genai.owasp.org/llmrisk/llm062025-excessive-agency/},
+  urldate = {2026-12-02}
 }
 
-@inproceedings{halfond2006,
-  author    = {Halfond, William G. J. and Viegas, Jeremy and Orso, Alessandro},
-  title     = {A Classification of {SQL}-Injection Attacks and Countermeasures},
-  booktitle = {Proc. IEEE International Symposium on Secure Software Engineering},
-  year      = {2006}
+@online{owaspsql,
+  author  = {{OWASP Foundation}},
+  title   = {{SQL} Injection Prevention Cheat Sheet},
+  url     = {https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet},
+  urldate = {2026-12-02}
 }
 
 @article{saltzer1975,
@@ -156,25 +152,27 @@
   doi         = {10.6028/NIST.SP.800-92}
 }
 
-@manual{pcidss4,
-  author       = {{PCI Security Standards Council}},
-  title        = {Payment Card Industry Data Security Standard: Requirements and Testing Procedures, Version 4.0},
-  organization = {PCI Security Standards Council},
-  year         = {2022}
+@online{pcisscmascarado,
+  author  = {{PCI Security Standards Council}},
+  title   = {How can an entity meet {PCI DSS} requirements for {PAN} masking and truncation if it has migrated to 8-digit {BINs}?},
+  url     = {https://www.pcisecuritystandards.org/faqs/1492/},
+  urldate = {2026-12-02}
 }
 
 @misc{gdpr2016,
   author = {{Parlamento Europeo y Consejo de la Unión Europea}},
   title  = {Reglamento ({UE}) 2016/679 relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales ({RGPD})},
   howpublished = {Diario Oficial de la Unión Europea, L 119},
-  year   = {2016}
+  date   = {2016-04-27},
+  url    = {https://eur-lex.europa.eu/eli/reg/2016/679/oj}
 }
 
 @misc{ley8968,
   author = {{Asamblea Legislativa de la República de Costa Rica}},
-  title  = {Ley N.\textsuperscript{o} 8968: Protección de la Persona frente al Tratamiento de sus Datos Personales},
-  howpublished = {La Gaceta N.\textsuperscript{o} 170},
-  year   = {2011}
+  title  = {Ley N.\textsuperscript{o} 8968, Protección de la Persona frente al Tratamiento de sus Datos Personales},
+  howpublished = {La Gaceta N.\textsuperscript{o} 170, 5 de septiembre de 2011},
+  date   = {2011-07-07},
+  url    = {https://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?nValor1=1&nValor2=70975&param1=NRTC}
 }
 
 % ---------------------------------------------------------------- Datos y fraude
@@ -212,9 +210,8 @@
   author  = {Merkel, Dirk},
   title   = {Docker: Lightweight {Linux} Containers for Consistent Development and Deployment},
   journal = {Linux Journal},
-  volume  = {2014},
   number  = {239},
-  pages   = {2},
+  eid     = {2},
   year    = {2014}
 }
 
