@@ -1,0 +1,41 @@
+Streamlit es el punto de entrada del sistema. Al enviar una pregunta, el chat entrega al orquestador el texto y el identificador de sesión. La Fig.~\ref{fig:arquitectura-componentes} muestra las rutas hacia los agentes especializados y sus fuentes. El orquestador reúne las respuestas y el chat permite inspeccionar los agentes y las fuentes de cada turno. El botón de resumen invoca directamente al resumidor para la sesión seleccionada. La persistencia se describe en la Sec.~\ref{sec:memoria} y el acceso transaccional en la Sec.~\ref{sec:mcp}~\cite{equipo2026implementacion}.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  component/.style={draw=black!65,rounded corners=1pt,fill=black!4,align=center,
+                    minimum height=8mm,minimum width=19mm,inner sep=2pt,font=\scriptsize},
+  entry/.style={component,minimum width=31mm,fill=black!9},
+  support/.style={component,minimum width=21mm},
+  flow/.style={-{Stealth[length=1.6mm]},semithick}
+]
+  \node[entry] (chat) at (43,40) {\textbf{Streamlit}\\Chat y sesiones};
+  \node[entry] (router) at (43,26) {\textbf{Orquestador}\\Selección de herramientas};
+  \node[support] (traces) at (11,26) {\textbf{Langfuse}\\Trazas};
+  \node[support] (store) at (75,26) {\textbf{PostgreSQL}\\Memoria y auditoría};
+
+  \node[component] (rag) at (11,10) {Agente RAG};
+  \node[component] (web) at (32,10) {Agente web};
+  \node[component] (summary) at (54,10) {Resumidor};
+  \node[component] (transaction) at (75,10) {Transaccional};
+  \node[component] (index) at (11,-2) {Chroma\\Apuntes};
+  \node[component] (search) at (32,-2) {DDGS\\Búsqueda};
+  \node[component] (mcp) at (75,-2) {Servidor MCP\\Datos ficticios};
+
+  \draw[flow] (chat.south) -- (router.north);
+  \draw[flow,dashed] (router.west) -- (traces.east);
+  \draw[flow] (router.east) -- (store.west);
+  \draw[semithick] (router.south) -- (43,18.5) (11,18.5) -- (75,18.5);
+  \node[font=\tiny,inner sep=0pt] at (62,20.4) {A2A local};
+  \draw[flow] (11,18.5) -- (rag.north);
+  \draw[flow] (32,18.5) -- (web.north);
+  \draw[flow] (54,18.5) -- (summary.north);
+  \draw[flow] (75,18.5) -- (transaction.north);
+  \draw[flow] (rag.south) -- (index.north);
+  \draw[flow] (web.south) -- (search.north);
+  \draw[flow] (transaction.south) -- (mcp.north);
+\end{tikzpicture}
+\caption{Componentes del sistema y rutas de una consulta. La flecha discontinua indica el envío de observaciones a Langfuse.}
+\label{fig:arquitectura-componentes}
+\end{figure}

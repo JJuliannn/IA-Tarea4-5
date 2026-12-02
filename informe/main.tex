@@ -5,8 +5,10 @@
 \usepackage[backend=biber,style=ieee]{biblatex} % para las referencias
 \addbibresource{bibtex/bib/Referencias_persona1.bib}
 % \addbibresource{bibtex/bib/Referencias_persona2.bib}
-% \addbibresource{bibtex/bib/Referencias_persona3.bib}
+\addbibresource{bibtex/bib/Referencias_persona3.bib}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{float}
@@ -61,18 +63,21 @@ sistemas multi-agente, generación aumentada por recuperación, Model Context Pr
 
 \section{Introducción}
 \input{secciones/introduccion_aporte_persona1}
-% Pendiente: aporte de RAG (Persona 2), orquestación/observabilidad (Persona 3) y párrafo guía.
+
+Este trabajo integra consultas académicas y operativas en una misma aplicación. El desafío de diseño consiste en delegar cada parte de una pregunta y conservar el contexto y la evidencia que respaldan el resultado~\cite{equipo2026implementacion}.
+% Pendiente: aporte de RAG (Persona 2) y párrafo guía.
 
 \section{Arquitectura general}
-% Pendiente (Persona 3): diagrama de componentes y flujo de una consulta.
-Pendiente.
+\label{sec:arquitectura}
+\input{secciones/persona3_arquitectura}
 
 \section{Diseño de agentes y responsabilidades}
-% Pendiente (Persona 3): orquestador, RAG, Web Search, Resumidor, Transaccional.
-Pendiente.
+\label{sec:agentes}
+\input{secciones/persona3_agentes}
 \input{secciones/persona1_contratos}
 
 \section{Diseño del RAG y comparación de segmentación}
+\label{sec:rag}
 % Pendiente (Persona 2).
 Pendiente.
 
@@ -80,15 +85,19 @@ Pendiente.
 \input{secciones/persona1}
 
 \section{Observabilidad}
-% Pendiente (Persona 3): trazas de Langfuse con capturas.
-Pendiente.
+\label{sec:observabilidad}
+\input{secciones/persona3_observabilidad}
 
 \section{Evaluación experimental}
-% Pendiente: resultados de las 35 preguntas (las 5 transaccionales y las de memoria, Persona 1).
-Pendiente.
+% Pendiente: evaluación RAG y casos transaccionales y de memoria.
+\subsection{Búsqueda web}
+Se ejecutaron las cinco preguntas web del banco de evaluación. En la segunda corrida, tres respuestas incluyeron una fuente oficial (\texttt{W02}, \texttt{W04} y \texttt{W05}) y dos se abstuvieron. El criterio fue que la respuesta incluyera un enlace a una fuente oficial que respaldara la información solicitada. El repositorio conserva las respuestas y fuentes de ambas corridas~\cite{equipo2026implementacion}.
 
 \section{Análisis de errores}
-Pendiente.
+% Pendiente: análisis de los casos RAG y transaccionales.
+\textit{Búsqueda web.} En \texttt{W01}, la búsqueda no devolvió resultados. En \texttt{W03}, el agente recuperó siete resultados y consideró insuficientes sus extractos. La primera corrida obtuvo una fuente oficial para \texttt{W03}. Entre corridas cambiaron tanto la reformulación de la consulta como la selección de buscadores, lo que impide atribuir la diferencia a un solo factor~\cite{equipo2026implementacion}.
+
+\textit{Orquestación.} En la consulta combinada de la Fig.~\ref{fig:langfuse}, el agente transaccional recibió la pregunta completa y repitió parte de la explicación académica. Este caso sugiere limitar la entrada de cada agente a la parte que le corresponde y volver a ejecutar la prueba~\cite{equipo2026implementacion}.
 
 \section{Conclusiones}
 Pendiente.

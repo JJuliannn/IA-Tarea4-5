@@ -1,0 +1,127 @@
+{
+  "origen": "Bitácora agent_call_log del agente web",
+  "corridas": [
+    {
+      "id": "eval-web-47a4d158",
+      "casos": [
+        {
+          "id": "W01",
+          "consulta_web": "RFC 6585 official HTTP 429 status code meaning",
+          "resultados_recuperados": 0,
+          "respuesta": "La búsqueda web no devolvió resultados con evidencia suficiente.",
+          "fuentes": []
+        },
+        {
+          "id": "W02",
+          "consulta_web": "Python 3.14.0 release date official website python.org",
+          "resultados_recuperados": 7,
+          "respuesta": "La fecha de lanzamiento oficial de Python 3.14.0 es el 7 de octubre de 2025.\n\n**Fuentes web**\n- Python Release Python 3.14.0 | Python.org — https://www.python.org/downloads/release/python-3140/\n- Python 3.14.0 (final) is here! | Python Insider — https://blog.python.org/2025/10/python-3140-final-is-here/\n- What’s new in Python 3.14 — Python 3.15.2 documentation — https://docs.python.org/3/whatsnew/3.14.html",
+          "fuentes": [
+            {
+              "titulo": "Python Release Python 3.14.0 | Python.org",
+              "url": "https://www.python.org/downloads/release/python-3140/"
+            },
+            {
+              "titulo": "Python 3.14.0 (final) is here! | Python Insider",
+              "url": "https://blog.python.org/2025/10/python-3140-final-is-here/"
+            },
+            {
+              "titulo": "What’s new in Python 3.14 — Python 3.15.2 documentation",
+              "url": "https://docs.python.org/3/whatsnew/3.14.html"
+            }
+          ]
+        },
+        {
+          "id": "W03",
+          "consulta_web": "git status command official documentation git manual",
+          "resultados_recuperados": 7,
+          "respuesta": "La documentación oficial de git status indica que muestra el estado actual del directorio de trabajo y del área de preparación, ayudando a entender qué archivos están preparados, modificados o sin seguimiento.\n\n**Fuentes web**\n- Git - git-status Documentation — https://git-scm.com/docs/git-status\n- Git Status - GeeksforGeeks — https://www.geeksforgeeks.org/git/git-status/",
+          "fuentes": [
+            {
+              "titulo": "Git - git-status Documentation",
+              "url": "https://git-scm.com/docs/git-status"
+            },
+            {
+              "titulo": "Git Status - GeeksforGeeks",
+              "url": "https://www.geeksforgeeks.org/git/git-status/"
+            }
+          ]
+        },
+        {
+          "id": "W04",
+          "consulta_web": "SQLite copyright license site:sqlite.org",
+          "resultados_recuperados": 7,
+          "respuesta": "Anyone is free to copy, modify, publish, use, compile, sell, or distribute the original SQLite code, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means.\n\n**Fuentes web**\n- SQLite Copyright — https://sqlite.org/copyright.html",
+          "fuentes": [
+            {
+              "titulo": "SQLite Copyright",
+              "url": "https://sqlite.org/copyright.html"
+            }
+          ]
+        },
+        {
+          "id": "W05",
+          "consulta_web": "cuatro principios de accesibilidad WCAG W3C",
+          "resultados_recuperados": 0,
+          "respuesta": "La búsqueda web no devolvió resultados con evidencia suficiente.",
+          "fuentes": []
+        }
+      ]
+    },
+    {
+      "id": "eval-web-882677cc",
+      "casos": [
+        {
+          "id": "W01",
+          "consulta_web": "RFC 6585 HTTP 429",
+          "resultados_recuperados": 0,
+          "respuesta": "La búsqueda web no devolvió resultados con evidencia suficiente.",
+          "fuentes": []
+        },
+        {
+          "id": "W02",
+          "consulta_web": "Python 3.14.0 release date site:python.org",
+          "resultados_recuperados": 7,
+          "respuesta": "Python 3.14.0 se publicó el 7 de octubre de 2025.\n\n**Fuentes web**\n- Python Release Python 3.14.0 | Python.org — https://www.python.org/downloads/release/python-3140/",
+          "fuentes": [
+            {
+              "titulo": "Python Release Python 3.14.0 | Python.org",
+              "url": "https://www.python.org/downloads/release/python-3140/"
+            }
+          ]
+        },
+        {
+          "id": "W03",
+          "consulta_web": "git-scm documentation git status",
+          "resultados_recuperados": 7,
+          "respuesta": "Los resultados web no aportaron evidencia suficiente para responder.",
+          "fuentes": []
+        },
+        {
+          "id": "W04",
+          "consulta_web": "sqlite.org copyright license terms",
+          "resultados_recuperados": 7,
+          "respuesta": "El proyecto indica que cualquier persona tiene la libertad de copiar, modificar, publicar, usar, compilar, vender o distribuir el código original de SQLite, ya sea en forma de código fuente o como un binario compilado, para cualquier fin comercial o no comercial y por cualquier medio.\n\n**Fuentes web**\n- SQLite Copyright — https://sqlite.org/copyright.html",
+          "fuentes": [
+            {
+              "titulo": "SQLite Copyright",
+              "url": "https://sqlite.org/copyright.html"
+            }
+          ]
+        },
+        {
+          "id": "W05",
+          "consulta_web": "site:w3.org WCAG four principles accessibility",
+          "resultados_recuperados": 7,
+          "respuesta": "Los cuatro principios que sirven de base para la accesibilidad web en las pautas WCAG son que el contenido sea perceptible, operable, comprensible y robusto.\n\n**Fuentes web**\n- Web Content Accessibility Guidelines (WCAG) 2.1 — https://www.w3.org/TR/WCAG21/",
+          "fuentes": [
+            {
+              "titulo": "Web Content Accessibility Guidelines (WCAG) 2.1",
+              "url": "https://www.w3.org/TR/WCAG21/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
