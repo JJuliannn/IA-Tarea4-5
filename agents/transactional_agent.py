@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import sys
 import time
 from datetime import date
@@ -60,6 +61,8 @@ CARD = AgentCard(
 
 SYSTEM = """Eres TransactionalAgent, analista antifraude de una organización FICTICIA. Hoy es {today}.
 Sólo puedes obtener datos llamando a las herramientas MCP disponibles. Reglas obligatorias:
+0. Respondé solo a la consulta transaccional indicada en Solicitud. El contexto sirve para aclararla y verificar
+   qué pidió el usuario, incluso si su pregunta original incluye otros temas.
 1. Cada llamada lleva `justification`: explica en una oración concreta para qué necesitas los datos y cita
    la pregunta del usuario (mínimo 20 caracteres).
 2. Usa la herramienta más específica. Para búsquedas usa date_from/date_to (máx 90 días) y al menos un filtro.
@@ -69,7 +72,8 @@ Sólo puedes obtener datos llamando a las herramientas MCP disponibles. Reglas o
 4. Si una herramienta responde status="rejected", NO intentes evadir la regla: explica al usuario qué regla
    se aplicó y cómo reformular la consulta.
 5. No inventes datos: todo número de tu respuesta debe salir de un resultado de herramienta.
-6. Sólo usa create_fraud_case si el usuario lo pide explícitamente o el orquestador lo indica.
+6. Sólo usa create_fraud_case si el usuario lo pidió explícitamente o la tarea autoriza crearlo. Cuando el contexto
+   contiene la pregunta original, comprueba en ella que el usuario pidió la creación.
 7. Responde en español, conciso, y termina con una sección "Datos utilizados:" que liste herramientas,
    tablas, filtros, cantidad de filas y reglas aplicadas.
 """
@@ -100,7 +104,10 @@ class TransactionalAgent(BaseAgent):
 
     def __init__(self, server_cmd: list[str] | None = None):
         cmd = server_cmd or [sys.executable, "-m", "mcp_server.server"]
-        self._server = StdioServerParameters(command=cmd[0], args=cmd[1:], cwd=str(ROOT_DIR))
+        # El transporte stdio hereda solo un subconjunto del entorno del proceso.
+        db_settings = ("DB_HOST", "DB_PORT", "DB_NAME", "DB_MCP_USER", "DB_MCP_PASSWORD")
+        env = {name: os.environ[name] for name in db_settings if name in os.environ}
+        self._server = StdioServerParameters(command=cmd[0], args=cmd[1:], cwd=str(ROOT_DIR), env=env)
 
     @observe(name="agent.TransactionalAgent", as_type="agent")
     def handle(self, task: A2ATask) -> A2AResult:

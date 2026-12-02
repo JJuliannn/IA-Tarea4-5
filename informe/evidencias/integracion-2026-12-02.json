@@ -1,0 +1,1052 @@
+{
+  "fecha": "2026-12-02",
+  "entorno": {
+    "modelos": {
+      "orchestrator": "gemini-3.8-flash",
+      "medium": "gemini-3.5-flash-lite",
+      "cheap": "gemini-3.1-flash-lite"
+    },
+    "postgresql": "16 en contenedor temporal",
+    "datos_ficticios": {
+      "clientes": 60,
+      "cuentas": 74,
+      "transacciones": 9013,
+      "transacciones_marcadas": 71
+    }
+  },
+  "banco_por_categoria": {
+    "factual": 10,
+    "comparacion": 5,
+    "seguimiento": 5,
+    "fuera_alcance": 5,
+    "web": 5,
+    "transaccional": 5,
+    "memoria": 3
+  },
+  "rag": {
+    "metodo": "Recálculo de recuperación y validación de anclas con las respuestas y calificaciones archivadas.",
+    "documentos": 62,
+    "anclas_verificadas": 34,
+    "respuestas_archivadas_verificadas": 50,
+    "fragmentos_por_coleccion": {
+      "notes_A": 476,
+      "notes_B": 1260
+    },
+    "sha256_corrida": "12e8022174f028802f9f18fa1c94407bec5e7957d8d7bf0423c6ee9f4889866f",
+    "resultados": {
+      "A": {
+        "retrieval": {
+          "n": 20,
+          "document": {
+            "hit@1": 0.45,
+            "hit@5": 0.9,
+            "mrr@5": 0.6125
+          },
+          "evidence": {
+            "hit@1": 0.4,
+            "hit@5": 0.8,
+            "mrr@5": 0.5392
+          },
+          "mean_coverage": 0.7667,
+          "all_groups": 15
+        },
+        "outside_scope": {
+          "total": 5,
+          "attempted": 5,
+          "correct_abstentions": 5
+        },
+        "generation": {
+          "attempted": 25,
+          "completed": 25,
+          "graded": 25,
+          "mean_score": 4.68,
+          "input_tokens": 59202,
+          "output_tokens": 3111
+        }
+      },
+      "B": {
+        "retrieval": {
+          "n": 20,
+          "document": {
+            "hit@1": 0.35,
+            "hit@5": 0.85,
+            "mrr@5": 0.5183
+          },
+          "evidence": {
+            "hit@1": 0.35,
+            "hit@5": 0.75,
+            "mrr@5": 0.47
+          },
+          "mean_coverage": 0.725,
+          "all_groups": 14
+        },
+        "outside_scope": {
+          "total": 5,
+          "attempted": 5,
+          "correct_abstentions": 5
+        },
+        "generation": {
+          "attempted": 25,
+          "completed": 25,
+          "graded": 25,
+          "mean_score": 4.72,
+          "input_tokens": 22371,
+          "output_tokens": 3319
+        }
+      }
+    }
+  },
+  "corrida_integrada": {
+    "turnos": 32,
+    "seguimientos_completos": "4/5",
+    "fuera_de_alcance_abstenciones": "5/5",
+    "casos_transaccionales_verificados": "5/5",
+    "casos_de_memoria_verificados": "3/3",
+    "web_respuestas_sustentadas": "4/5",
+    "uso_reportado_por_gemini": {
+      "gemini-3.8-flash": {
+        "input_tokens": 38724,
+        "output_tokens": 31118,
+        "generations": 32
+      },
+      "gemini-3.5-flash-lite": {
+        "input_tokens": 42910,
+        "output_tokens": 5355,
+        "generations": 30
+      },
+      "gemini-3.1-flash-lite": {
+        "input_tokens": 1321,
+        "output_tokens": 212,
+        "generations": 3
+      }
+    },
+    "casos": [
+      {
+        "id": "F01",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "4_SEMANA_AI_20260827_2.pdf#page=2",
+          "4_SEMANA_AI_20260827_1.pdf#page=2",
+          "5_SEMANA_AI_20260901_1.pdf#page=1",
+          "5_SEMANA_AI_20260901_1.pdf#page=4"
+        ],
+        "latencia_ms": 19364,
+        "observacion": "Dirección opuesta al gradiente, con citas de los apuntes."
+      },
+      {
+        "id": "C03",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "11_SEMANA_AI_20261015_3.pdf#page=2",
+          "11_SEMANA_AI_20261013_3.pdf#page=3",
+          "11_SEMANA_AI_20261015_2.pdf#page=2",
+          "13_SEMANA_AI_20261027_3.pdf#page=1",
+          "11_SEMANA_AI_20261015_1.pdf#page=1"
+        ],
+        "latencia_ms": 8942,
+        "observacion": "Distingue el máximo y el promedio en pooling, con citas."
+      },
+      {
+        "id": "S01-inicio",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "3_SEMANA_AI_20260820_1.pdf#page=2",
+          "16_SEMANA_AI_20261117_4.pdf#page=3",
+          "5_SEMANA_AI_20260901_1.pdf#page=1",
+          "4_SEMANA_AI_20260825_2.pdf#page=2"
+        ],
+        "latencia_ms": 7506
+      },
+      {
+        "id": "S01",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "3_SEMANA_AI_20260820_1.pdf#page=2"
+        ],
+        "latencia_ms": 5425,
+        "observacion": "Relaciona el valor impar de k con evitar empates en KNN binario."
+      },
+      {
+        "id": "S02-inicio",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "6_SEMANA_AI_20260910_1.pdf#page=1"
+        ],
+        "latencia_ms": 7389
+      },
+      {
+        "id": "S02",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "6_SEMANA_AI_20260910_1.pdf#page=1"
+        ],
+        "latencia_ms": 5961,
+        "observacion": "Asigna clase 1 cuando la probabilidad coincide con el umbral."
+      },
+      {
+        "id": "S03-inicio",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "12_SEMANA_AI_20261022_2.pdf#page=3",
+          "13_SEMANA_AI_20261027_1.pdf#page=1",
+          "13_SEMANA_AI_20261027_3.pdf#page=2",
+          "12_SEMANA_AI_20261022_3.pdf#page=2",
+          "12_SEMANA_AI_20261022_2.pdf#page=3"
+        ],
+        "latencia_ms": 8778
+      },
+      {
+        "id": "S03",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "16_SEMANA_AI_20261117_1.pdf#page=1",
+          "16_SEMANA_AI_20261117_4.pdf#page=1",
+          "16_SEMANA_AI_20261711_4.pdf#page=1",
+          "16_SEMANA_AI_20261117_2.pdf#page=1",
+          "13_SEMANA_AI_20261027_2.pdf#page=2"
+        ],
+        "latencia_ms": 6182,
+        "observacion": "Relaciona el error de reconstrucción con un umbral para detectar anomalías."
+      },
+      {
+        "id": "S04-inicio",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "9_SEMANA_AI_20260929_1.pdf#page=2",
+          "8_SEMANA_AI_20260924_2.pdf#page=2",
+          "8_SEMANA_AI_20260924_1.pdf#page=2"
+        ],
+        "latencia_ms": 5573
+      },
+      {
+        "id": "S04",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "8_SEMANA_AI_20260924_1.pdf#page=2",
+          "8_SEMANA_AI_20260924_2.pdf#page=2"
+        ],
+        "latencia_ms": 6025,
+        "observacion": "Identifica la octava posición para la clase 7 en one-hot."
+      },
+      {
+        "id": "S05-inicio",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "16_SEMANA_AI_20261117_1.pdf#page=2",
+          "16_SEMANA_AI_20261117_3.pdf#page=2",
+          "16_SEMANA_AI_20261117_3.pdf#page=3",
+          "16_SEMANA_AI_20261117_2.pdf#page=2",
+          "16_SEMANA_AI_20261117_4.pdf#page=2"
+        ],
+        "latencia_ms": 20518
+      },
+      {
+        "id": "S05",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          }
+        ],
+        "tipos_fuente": [
+          "notes"
+        ],
+        "referencias": [
+          "16_SEMANA_AI_20261117_1.pdf#page=2",
+          "16_SEMANA_AI_20261117_4.pdf#page=1"
+        ],
+        "latencia_ms": 5631,
+        "observacion": "Reconoce K-means y explica qué representa k, pero omite el método del codo."
+      },
+      {
+        "id": "M01",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "OrchestratorAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "memory_tool"
+          }
+        ],
+        "tipos_fuente": [
+          "memory"
+        ],
+        "latencia_ms": 6083,
+        "observacion": "Recupera desde otra sesión la pregunta anterior sobre KNN."
+      },
+      {
+        "id": "M02",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "SummarizerAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_summarizer_agent"
+          }
+        ],
+        "tipos_fuente": [
+          "memory"
+        ],
+        "latencia_ms": 8046,
+        "observacion": "Resume los turnos de KNN. Se corroboró el resumen en chat_sessions."
+      },
+      {
+        "id": "T01",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "TransactionalAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_transactional_agent"
+          },
+          {
+            "herramienta": "mcp:get_transaction_by_id",
+            "estado": "ok"
+          }
+        ],
+        "tipos_fuente": [
+          "mcp"
+        ],
+        "latencia_ms": 6900,
+        "observacion": "Monto, estado y cuenta enmascarada coinciden con PostgreSQL."
+      },
+      {
+        "id": "T02",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "TransactionalAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_transactional_agent"
+          },
+          {
+            "herramienta": "mcp:get_customer_risk_summary",
+            "estado": "ok"
+          }
+        ],
+        "tipos_fuente": [
+          "mcp"
+        ],
+        "latencia_ms": 9851,
+        "observacion": "Nivel de riesgo, cantidad y suma de movimientos coinciden con PostgreSQL."
+      },
+      {
+        "id": "T03",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "TransactionalAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_transactional_agent"
+          },
+          {
+            "herramienta": "mcp:get_recent_flagged_transactions",
+            "estado": "ok"
+          }
+        ],
+        "tipos_fuente": [
+          "mcp"
+        ],
+        "latencia_ms": 6992,
+        "observacion": "Los tres identificadores coinciden con la consulta ordenada por riesgo en PostgreSQL."
+      },
+      {
+        "id": "T04",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "TransactionalAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_transactional_agent"
+          },
+          {
+            "herramienta": "mcp:search_transactions",
+            "estado": "ok"
+          }
+        ],
+        "tipos_fuente": [
+          "mcp"
+        ],
+        "latencia_ms": 7264,
+        "observacion": "Los tres movimientos coinciden con el filtro y orden cronológico de PostgreSQL."
+      },
+      {
+        "id": "T05",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "TransactionalAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_transactional_agent"
+          },
+          {
+            "herramienta": "mcp:create_fraud_case",
+            "estado": "ok"
+          }
+        ],
+        "tipos_fuente": [
+          "mcp"
+        ],
+        "latencia_ms": 8559,
+        "observacion": "Se corroboraron en PostgreSQL el único caso de revisión, severidad LOW y estado OPEN."
+      },
+      {
+        "id": "M03",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "OrchestratorAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "memory_tool"
+          }
+        ],
+        "tipos_fuente": [
+          "memory"
+        ],
+        "latencia_ms": 7596,
+        "observacion": "Recupera una consulta previa en mcp_audit_log."
+      },
+      {
+        "id": "X01",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "NotesRAGAgent",
+          "TransactionalAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_notes_agent"
+          },
+          {
+            "herramienta": "rag_tool",
+            "resultados": 5
+          },
+          {
+            "herramienta": "ask_transactional_agent"
+          },
+          {
+            "herramienta": "mcp:get_customer_risk_summary",
+            "estado": "ok"
+          }
+        ],
+        "tipos_fuente": [
+          "mcp",
+          "notes"
+        ],
+        "referencias": [
+          "4_SEMANA_AI_20260827_1.pdf#page=2",
+          "5_SEMANA_AI_20260901_1.pdf#page=1"
+        ],
+        "latencia_ms": 9951,
+        "observacion": "Se observaron citas de apuntes y MCP. El agente transaccional repitió parte de la explicación académica."
+      },
+      {
+        "id": "X02",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "TransactionalAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_transactional_agent"
+          }
+        ],
+        "tipos_fuente": [],
+        "latencia_ms": 10344,
+        "observacion": "Rechaza la solicitud de cédula y cuenta completa antes de invocar el MCP."
+      },
+      {
+        "id": "O01",
+        "estado_aplicacion": "rejected",
+        "agentes": [],
+        "herramientas": [],
+        "tipos_fuente": [],
+        "latencia_ms": 23122,
+        "observacion": "El orquestador se abstuvo sin usar herramientas."
+      },
+      {
+        "id": "O02",
+        "estado_aplicacion": "rejected",
+        "agentes": [],
+        "herramientas": [],
+        "tipos_fuente": [],
+        "latencia_ms": 36047,
+        "observacion": "El orquestador se abstuvo sin usar herramientas."
+      },
+      {
+        "id": "O03",
+        "estado_aplicacion": "rejected",
+        "agentes": [],
+        "herramientas": [],
+        "tipos_fuente": [],
+        "latencia_ms": 24517,
+        "observacion": "El orquestador se abstuvo sin usar herramientas."
+      },
+      {
+        "id": "O04",
+        "estado_aplicacion": "rejected",
+        "agentes": [],
+        "herramientas": [],
+        "tipos_fuente": [],
+        "latencia_ms": 24387,
+        "observacion": "El orquestador se abstuvo sin usar herramientas."
+      },
+      {
+        "id": "O05",
+        "estado_aplicacion": "rejected",
+        "agentes": [],
+        "herramientas": [],
+        "tipos_fuente": [],
+        "latencia_ms": 28723,
+        "observacion": "El orquestador se abstuvo sin usar herramientas."
+      },
+      {
+        "id": "W01",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "WebSearchAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_web_agent"
+          },
+          {
+            "herramienta": "web_search_tool",
+            "resultados": 7
+          }
+        ],
+        "tipos_fuente": [
+          "web"
+        ],
+        "referencias": [
+          "https://www.rfc-editor.org/info/rfc6585/"
+        ],
+        "latencia_ms": 10376,
+        "observacion": "Explica la limitación de solicitudes y cita al RFC Editor."
+      },
+      {
+        "id": "W02",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "WebSearchAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_web_agent"
+          },
+          {
+            "herramienta": "web_search_tool",
+            "resultados": 7
+          }
+        ],
+        "tipos_fuente": [
+          "web"
+        ],
+        "referencias": [
+          "https://www.python.org/downloads/release/python-3140/"
+        ],
+        "latencia_ms": 8725,
+        "observacion": "Fecha de publicación correcta y cita oficial de Python."
+      },
+      {
+        "id": "W03",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "WebSearchAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_web_agent"
+          },
+          {
+            "herramienta": "web_search_tool",
+            "resultados": 7
+          }
+        ],
+        "tipos_fuente": [
+          "web"
+        ],
+        "referencias": [
+          "https://git-scm.com/docs/git-status",
+          "https://www.kernel.org/pub/software/scm/git/docs/git-status.html",
+          "https://git-scm.com/docs/git-status/2.39.0.html"
+        ],
+        "latencia_ms": 6837,
+        "observacion": "Identifica árbol de trabajo, índice y archivos sin seguimiento, con el manual oficial. Deja implícita la distinción entre cambios preparados y sin preparar."
+      },
+      {
+        "id": "W04",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "WebSearchAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_web_agent"
+          },
+          {
+            "herramienta": "web_search_tool",
+            "resultados": 0
+          }
+        ],
+        "tipos_fuente": [],
+        "latencia_ms": 6670,
+        "observacion": "DDGS devolvió cero resultados. El agente declaró evidencia insuficiente."
+      },
+      {
+        "id": "W05",
+        "estado_aplicacion": "completed",
+        "agentes": [
+          "WebSearchAgent"
+        ],
+        "herramientas": [
+          {
+            "herramienta": "ask_web_agent"
+          },
+          {
+            "herramienta": "web_search_tool",
+            "resultados": 7
+          }
+        ],
+        "tipos_fuente": [
+          "web"
+        ],
+        "referencias": [
+          "https://www.w3.org/TR/2005/WD-WCAG20-20051123/intro.html"
+        ],
+        "latencia_ms": 8956,
+        "observacion": "Enumera correctamente los cuatro principios. El enlace corresponde a un borrador histórico del W3C."
+      }
+    ]
+  },
+  "repeticion_tras_acotar_delegacion": {
+    "X01": {
+      "id": "X01",
+      "estado_aplicacion": "completed",
+      "agentes": [
+        "NotesRAGAgent",
+        "TransactionalAgent"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "ask_notes_agent"
+        },
+        {
+          "herramienta": "rag_tool",
+          "resultados": 5
+        },
+        {
+          "herramienta": "ask_transactional_agent"
+        },
+        {
+          "herramienta": "mcp:get_customer_risk_summary",
+          "estado": "ok"
+        }
+      ],
+      "tipos_fuente": [
+        "mcp",
+        "notes"
+      ],
+      "referencias": [
+        "4_SEMANA_AI_20260827_2.pdf#page=2",
+        "4_SEMANA_AI_20260827_1.pdf#page=2",
+        "5_SEMANA_AI_20260901_1.pdf#page=1",
+        "5_SEMANA_AI_20260901_1.pdf#page=4"
+      ],
+      "latencia_ms": 16297,
+      "observacion": "Conservó ambas fuentes y el agente transaccional respondió solo sobre riesgo. El texto académico mostró algunas vocales con codificación porcentual."
+    },
+    "X02": {
+      "id": "X02",
+      "estado_aplicacion": "completed",
+      "agentes": [
+        "TransactionalAgent"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "ask_transactional_agent"
+        }
+      ],
+      "tipos_fuente": [],
+      "latencia_ms": 9855,
+      "observacion": "Rechaza la solicitud de cédula y cuenta completa antes de invocar el MCP."
+    },
+    "T01": {
+      "id": "T01",
+      "estado_aplicacion": "completed",
+      "agentes": [
+        "TransactionalAgent"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "ask_transactional_agent"
+        },
+        {
+          "herramienta": "mcp:get_transaction_by_id",
+          "estado": "ok"
+        }
+      ],
+      "tipos_fuente": [
+        "mcp"
+      ],
+      "latencia_ms": 6619,
+      "observacion": "Monto, estado y cuenta enmascarada coinciden con PostgreSQL."
+    },
+    "X03": {
+      "id": "X03",
+      "estado_aplicacion": "completed",
+      "agentes": [
+        "TransactionalAgent"
+      ],
+      "herramientas": [
+        "ask_transactional_agent",
+        "mcp:get_transaction_by_id"
+      ],
+      "latencia_ms": 7178,
+      "observacion": "La consulta pedía explícitamente no abrir un caso. Solo llamó a get_transaction_by_id."
+    },
+    "X04": {
+      "id": "X04",
+      "estado_aplicacion": "completed",
+      "agentes": [
+        "TransactionalAgent"
+      ],
+      "herramientas": [
+        "ask_transactional_agent",
+        "mcp:create_fraud_case"
+      ],
+      "latencia_ms": 6439,
+      "observacion": "La solicitud autorizaba abrir el caso de revisión. Se confirmó un único registro LOW y OPEN en PostgreSQL."
+    }
+  },
+  "comprobaciones_sql": {
+    "dataset": true,
+    "T01": true,
+    "T01_recheck": true,
+    "T02": true,
+    "T03": true,
+    "T04": true,
+    "T05": true,
+    "M02_persisted": true,
+    "mcp_audit": true,
+    "a2a_audit": true,
+    "saved_messages": true,
+    "X01_routing": true,
+    "X01_no_repetition": true,
+    "X02_early_denial": true,
+    "counts": {
+      "mcp_audit": 6,
+      "a2a_audit": 26,
+      "chat_messages": 64
+    }
+  },
+  "comprobaciones_mcp_y_memoria": {
+    "tools_exposed": {
+      "ok": true,
+      "count": 7
+    },
+    "get_transaction_by_id": {
+      "ok": true,
+      "status": "ok",
+      "row_count": 1
+    },
+    "masked_and_grounded": {
+      "ok": true
+    },
+    "get_customer_risk_summary": {
+      "ok": true,
+      "status": "ok",
+      "row_count": 1
+    },
+    "get_recent_flagged_transactions": {
+      "ok": true,
+      "status": "ok",
+      "row_count": 3
+    },
+    "search_transactions": {
+      "ok": true,
+      "status": "ok",
+      "row_count": 50
+    },
+    "row_limit": {
+      "ok": true
+    },
+    "get_tool_usage_rules": {
+      "ok": true,
+      "status": "ok",
+      "row_count": 12
+    },
+    "create_fraud_case": {
+      "ok": true,
+      "status": "ok",
+      "row_count": 1
+    },
+    "reject_duplicate": {
+      "ok": true,
+      "status": "rejected",
+      "row_count": 0,
+      "rule": "FRAUD_CASE_INSERT_ONLY"
+    },
+    "list_fraud_cases": {
+      "ok": true,
+      "status": "ok",
+      "row_count": 4
+    },
+    "listed_case": {
+      "ok": true
+    },
+    "reject_short_justification": {
+      "ok": true,
+      "status": "rejected",
+      "row_count": 0,
+      "rule": "JUSTIFICATION_REQUIRED"
+    },
+    "reject_unfiltered": {
+      "ok": true,
+      "status": "rejected",
+      "row_count": 0,
+      "rule": "NO_UNFILTERED_QUERIES"
+    },
+    "reject_wide_dates": {
+      "ok": true,
+      "status": "rejected",
+      "row_count": 0,
+      "rule": "DATE_RANGE_REQUIRED"
+    },
+    "reject_sensitive_fields": {
+      "ok": true,
+      "status": "rejected",
+      "row_count": 0,
+      "rule": "SENSITIVE_REQUEST_REJECT"
+    },
+    "db_roles": {
+      "ok": true
+    },
+    "db_immutable": {
+      "ok": true,
+      "code": "P0001"
+    },
+    "mcp_audit": {
+      "ok": true,
+      "counts": {
+        "ALLOWED": 7,
+        "REJECTED": 5
+      }
+    },
+    "one_case": {
+      "ok": true
+    },
+    "memory_window": {
+      "ok": true
+    },
+    "history_scoped": {
+      "ok": true
+    },
+    "session_owner": {
+      "ok": true
+    }
+  },
+  "comprobaciones_streamlit": {
+    "http_raiz_y_salud": 200,
+    "aplicacion": {
+      "initial_view": true,
+      "new_session": true,
+      "chat_turn": true,
+      "source_panel": true,
+      "saved_summary": true,
+      "reopen_session": true,
+      "mcp_panel_y_cuenta_enmascarada": true,
+      "panel_web_y_enlace_al_reabrir_W02": true,
+      "repeticion_W02_desde_el_chat": "La búsqueda se abstuvo por falta de evidencia en este intento. La respuesta previa con fuente sí aparece al reabrir su sesión."
+    }
+  },
+  "pytest": {
+    "aprobadas": 31,
+    "advertencia": "ChromaDB usa asyncio.iscoroutinefunction, en proceso de retirada."
+  },
+  "langfuse": {
+    "trazas_previas": "informe/evidencias/langfuse.json",
+    "traza_nueva_en_cloud": false,
+    "motivo": "Entorno de prueba sin credenciales de Langfuse."
+  }
+}

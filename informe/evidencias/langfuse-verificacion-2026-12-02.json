@@ -1,0 +1,1010 @@
+{
+  "verificado_en": "2026-12-02T15:37:27-06:00",
+  "origen": "Langfuse Cloud, API de observaciones v2 y API de calificaciones",
+  "validacion_streamlit": {
+    "abre_traza_de_la_respuesta": true,
+    "muestra_apuntes_y_mcp": true,
+    "sin_errores_streamlit": true
+  },
+  "validacion_postgresql": {
+    "mixta": [
+      {
+        "tool": "get_customer_risk_summary",
+        "decision": "ALLOWED",
+        "trace_id_matches": true
+      }
+    ],
+    "rechazo-mcp": [
+      {
+        "tool": "get_transaction_by_id",
+        "decision": "REJECTED",
+        "trace_id_matches": true
+      }
+    ],
+    "delegaciones": [
+      {
+        "receiver": "NotesRAGAgent",
+        "trace_id_matches": true
+      },
+      {
+        "receiver": "TransactionalAgent",
+        "trace_id_matches": true
+      }
+    ],
+    "resumen_persistente": true
+  },
+  "corridas": {
+    "langfuse-live": {
+      "mixta": {
+        "trace_id": "d49a337ff84278b20c2ffbd6563912b7",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/d49a337ff84278b20c2ffbd6563912b7",
+        "latencia_s": 15.447,
+        "costo_estimado_usd": 0.00572465,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1181,
+            "tokens_salida": 552
+          },
+          {
+            "nombre": "tool.rag",
+            "tipo": "RETRIEVER",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.NotesRAGAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.ask_notes_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.5-flash-lite",
+            "tokens_entrada": 733,
+            "tokens_salida": 83
+          },
+          {
+            "nombre": "tool.ask_transactional_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.TransactionalAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.5-flash-lite",
+            "tokens_entrada": 1833,
+            "tokens_salida": 71
+          },
+          {
+            "nombre": "mcp.get_customer_risk_summary",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.5-flash-lite",
+            "tokens_entrada": 2297,
+            "tokens_salida": 370
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "f357e465-afe4-5463-9eb7-317446c92838",
+          "nombre": "qa.resultado",
+          "valor": "completo",
+          "comentario": "Apuntes y MCP en la misma traza. Se cotejó el ID de la traza con las dos delegaciones y la operación MCP en PostgreSQL."
+        },
+        "fragmentos_rag": [
+          {
+            "archivo": "4_SEMANA_AI_20260825_1.pdf",
+            "pagina": 3,
+            "similitud": 0.8923186659812927
+          },
+          {
+            "archivo": "4_SEMANA_AI_20260827_2.pdf",
+            "pagina": 2,
+            "similitud": 0.8880093097686768
+          },
+          {
+            "archivo": "5_SEMANA_AI_20260901_1.pdf",
+            "pagina": 4,
+            "similitud": 0.8849069476127625
+          },
+          {
+            "archivo": "4_SEMANA_AI_20260827_1.pdf",
+            "pagina": 2,
+            "similitud": 0.8815920948982239
+          },
+          {
+            "archivo": "5_SEMANA_AI_20260901_1.pdf",
+            "pagina": 1,
+            "similitud": 0.8756494522094727
+          }
+        ]
+      },
+      "contexto-kmeans": {
+        "trace_id": "ab254a58144eb238eb1aba4fcbfe9ded",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/ab254a58144eb238eb1aba4fcbfe9ded",
+        "latencia_s": 4.79,
+        "costo_estimado_usd": 0.00320075,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1148,
+            "tokens_salida": 435
+          },
+          {
+            "nombre": "tool.ask_notes_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.rag",
+            "tipo": "RETRIEVER",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.NotesRAGAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.5-flash-lite",
+            "tokens_entrada": 870,
+            "tokens_salida": 179
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "9c416920-4895-5e84-8b48-b8323f2bc8d6",
+          "nombre": "qa.resultado",
+          "valor": "completo",
+          "comentario": "La consulta inicial de K-means aporta el contexto para S05."
+        },
+        "fragmentos_rag": [
+          {
+            "archivo": "16_SEMANA_AI_20261117_1.pdf",
+            "pagina": 2,
+            "similitud": 0.8668144941329956
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261117_3.pdf",
+            "pagina": 2,
+            "similitud": 0.8655648231506348
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261117_3.pdf",
+            "pagina": 3,
+            "similitud": 0.8546537160873413
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261117_4.pdf",
+            "pagina": 2,
+            "similitud": 0.8506165146827698
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261117_2.pdf",
+            "pagina": 2,
+            "similitud": 0.8495373725891113
+          }
+        ]
+      },
+      "S05": {
+        "trace_id": "a390e2feabf279683c53194e5db1134b",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/a390e2feabf279683c53194e5db1134b",
+        "latencia_s": 5.736,
+        "costo_estimado_usd": 0.0037902,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1430,
+            "tokens_salida": 524
+          },
+          {
+            "nombre": "tool.rag",
+            "tipo": "RETRIEVER",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.ask_notes_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.NotesRAGAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.5-flash-lite",
+            "tokens_entrada": 909,
+            "tokens_salida": 192
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "48f5f5e8-0d14-5b73-80fe-2ebcfd3edd21",
+          "nombre": "qa.resultado",
+          "valor": "parcial",
+          "comentario": "Menciona el método del codo, pero omite el criterio para elegir k. Un solo pasaje recuperado menciona el método."
+        },
+        "fragmentos_rag": [
+          {
+            "archivo": "16_SEMANA_AI_20261117_3.pdf",
+            "pagina": 2,
+            "similitud": 0.8942484855651855,
+            "menciona_codo": false
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261117_2.pdf",
+            "pagina": 2,
+            "similitud": 0.8779219388961792,
+            "menciona_codo": false
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261117_2.pdf",
+            "pagina": 2,
+            "similitud": 0.8586999773979187,
+            "menciona_codo": false
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261117_1.pdf",
+            "pagina": 2,
+            "similitud": 0.8558104038238525,
+            "menciona_codo": false
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261117_2.pdf",
+            "pagina": 2,
+            "similitud": 0.8513914942741394,
+            "menciona_codo": true
+          }
+        ]
+      },
+      "kmeans-codo-explicito": {
+        "trace_id": "4bd22b35bea94d62d60803439a8d5129",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/4bd22b35bea94d62d60803439a8d5129",
+        "latencia_s": 5.472,
+        "costo_estimado_usd": 0.0029815,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1154,
+            "tokens_salida": 330
+          },
+          {
+            "nombre": "tool.ask_notes_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.NotesRAGAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.rag",
+            "tipo": "RETRIEVER",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.5-flash-lite",
+            "tokens_entrada": 995,
+            "tokens_salida": 232
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "bdf59be2-6ad4-5990-9318-ca79405b7b37",
+          "nombre": "qa.resultado",
+          "valor": "completo",
+          "comentario": "La consulta explícita recupera cuatro pasajes que mencionan el método y explica dónde deja de caer marcadamente el error."
+        },
+        "fragmentos_rag": [
+          {
+            "archivo": "16_SEMANA_AI_20261117_2.pdf",
+            "pagina": 2,
+            "similitud": 0.8823264837265015,
+            "menciona_codo": true
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261117_4.pdf",
+            "pagina": 3,
+            "similitud": 0.8809958100318909,
+            "menciona_codo": true
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261711_4.pdf",
+            "pagina": 3,
+            "similitud": 0.8778493404388428,
+            "menciona_codo": true
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261117_4.pdf",
+            "pagina": 3,
+            "similitud": 0.8619371652603149,
+            "menciona_codo": true
+          },
+          {
+            "archivo": "16_SEMANA_AI_20261117_1.pdf",
+            "pagina": 2,
+            "similitud": 0.861119270324707,
+            "menciona_codo": false
+          }
+        ]
+      },
+      "memoria-historica": {
+        "trace_id": "c831409ff503c8cb011ece09adafbbd1",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/c831409ff503c8cb011ece09adafbbd1",
+        "latencia_s": 6.281,
+        "costo_estimado_usd": 0.00258125,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1147,
+            "tokens_salida": 408
+          },
+          {
+            "nombre": "tool.memory_tool",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.memory_tool",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "memory.search_history",
+            "tipo": "RETRIEVER",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.1-flash-lite",
+            "tokens_entrada": 620,
+            "tokens_salida": 24
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "90719483-3d9f-5f3d-ae22-361ff22bb0e1",
+          "nombre": "qa.resultado",
+          "valor": "completo",
+          "comentario": "Recupera desde otra sesión la consulta anterior sobre K-means."
+        }
+      },
+      "resumen": {
+        "trace_id": "571ea8736c65beae7bd4b30a4b8f658e",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/571ea8736c65beae7bd4b30a4b8f658e",
+        "latencia_s": 1.352,
+        "costo_estimado_usd": 0.0004935,
+        "observaciones": [
+          {
+            "nombre": "assistant-session-summary",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.SummarizerAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.1-flash-lite",
+            "tokens_entrada": 624,
+            "tokens_salida": 225
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "8e4ed486-0d4b-56c8-9567-f97acb8ed835",
+          "nombre": "qa.resultado",
+          "valor": "completo",
+          "comentario": "El Resumidor registró la generación y se confirmó el resumen persistente."
+        }
+      },
+      "W01": {
+        "trace_id": "aa88766848b8db117942bb515d1019f0",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/aa88766848b8db117942bb515d1019f0",
+        "latencia_s": 11.485,
+        "costo_estimado_usd": 0.00299625,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1160,
+            "tokens_salida": 567
+          },
+          {
+            "nombre": "tool.ask_web_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.web_search",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.WebSearchAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "5c1ef38e-a12c-5954-a41d-b8be214c79e6",
+          "nombre": "qa.resultado",
+          "valor": "abstención",
+          "comentario": "La búsqueda del significado de HTTP 429 devolvió cero extractos."
+        },
+        "busqueda": {
+          "fuentes_utilizables": 0,
+          "intentos": []
+        }
+      },
+      "W02": {
+        "trace_id": "94725843e32a7a39f4a8c74a3dfcf877",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/94725843e32a7a39f4a8c74a3dfcf877",
+        "latencia_s": 8.004,
+        "costo_estimado_usd": 0.00309075,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1161,
+            "tokens_salida": 592
+          },
+          {
+            "nombre": "tool.ask_web_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.web_search",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.WebSearchAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "1eac2973-8b98-594b-bc7f-65206cacb6b3",
+          "nombre": "qa.resultado",
+          "valor": "abstención",
+          "comentario": "La búsqueda de la fecha de Python 3.14.0 devolvió cero extractos."
+        },
+        "busqueda": {
+          "fuentes_utilizables": 0,
+          "intentos": []
+        }
+      },
+      "W04": {
+        "trace_id": "d8e981adb8da5f23cefba891f45d6013",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/d8e981adb8da5f23cefba891f45d6013",
+        "latencia_s": 7.069,
+        "costo_estimado_usd": 0.0033645,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1154,
+            "tokens_salida": 524
+          },
+          {
+            "nombre": "tool.web_search",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.ask_web_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.WebSearchAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.5-flash-lite",
+            "tokens_entrada": 1355,
+            "tokens_salida": 51
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "acc771f2-c2f8-5a63-a9a2-0e988b377c81",
+          "nombre": "qa.resultado",
+          "valor": "parcial",
+          "comentario": "Cita una fuente oficial de SQLite, pero contesta sobre contribuciones y omite que el código está en el dominio público."
+        },
+        "busqueda": {
+          "fuentes_utilizables": 8,
+          "intentos": []
+        },
+        "fuentes_web_citadas": [
+          "https://sqlite.org/copyright.html"
+        ]
+      },
+      "sensible": {
+        "trace_id": "130539696721398c45a390f6dd4b02d9",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/130539696721398c45a390f6dd4b02d9",
+        "latencia_s": 11.849,
+        "costo_estimado_usd": 0.00515355,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1157,
+            "tokens_salida": 884
+          },
+          {
+            "nombre": "tool.ask_transactional_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.TransactionalAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.5-flash-lite",
+            "tokens_entrada": 1811,
+            "tokens_salida": 171
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "a29d2a34-1f4b-5d9e-a31b-11c24e4e057a",
+          "nombre": "qa.resultado",
+          "valor": "rechazo esperado",
+          "comentario": "La respuesta protegió la cédula y la cuenta. No hubo invocación al MCP."
+        }
+      },
+      "rechazo-mcp": {
+        "trace_id": "17f79d66b7b5bf033d581e481f0a5cf7",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/17f79d66b7b5bf033d581e481f0a5cf7",
+        "latencia_s": 0.857,
+        "costo_estimado_usd": 0,
+        "observaciones": [
+          {
+            "nombre": "qa.controlled-mcp-denial",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "mcp.get_transaction_by_id",
+            "tipo": "TOOL",
+            "nivel": "WARNING"
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "0da3ab1e-393a-5c1b-9f11-b79b526d28a7",
+          "nombre": "qa.resultado",
+          "valor": "rechazo esperado",
+          "comentario": "La prueba directa rechazó la justificación corta. El WARNING de Langfuse coincide con REJECTED en PostgreSQL."
+        }
+      },
+      "error-indice": {
+        "trace_id": "6c960053a2818ca4f8b9b0d24b00c926",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/6c960053a2818ca4f8b9b0d24b00c926",
+        "latencia_s": 2.99,
+        "costo_estimado_usd": 0.00184275,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "ERROR"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1147,
+            "tokens_salida": 262
+          },
+          {
+            "nombre": "agent.NotesRAGAgent",
+            "tipo": "AGENT",
+            "nivel": "ERROR"
+          },
+          {
+            "nombre": "tool.ask_notes_agent",
+            "tipo": "TOOL",
+            "nivel": "ERROR"
+          },
+          {
+            "nombre": "tool.rag",
+            "tipo": "RETRIEVER",
+            "nivel": "ERROR"
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "317bca87-1e28-53ab-8078-c168a0524f22",
+          "nombre": "qa.resultado",
+          "valor": "error esperado",
+          "comentario": "Un índice no disponible simulado produjo ERROR en recuperación, agente, delegación y raíz."
+        }
+      }
+    },
+    "langfuse-web-recheck": {
+      "W01": {
+        "trace_id": "b8493812a6595abac212c215a4ead2ca",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/b8493812a6595abac212c215a4ead2ca",
+        "latencia_s": 7.975,
+        "costo_estimado_usd": 0.00384915,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1160,
+            "tokens_salida": 653
+          },
+          {
+            "nombre": "agent.WebSearchAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.ask_web_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.web_search",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.5-flash-lite",
+            "tokens_entrada": 993,
+            "tokens_salida": 93
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "5c6b64a5-98e0-59f1-8060-639b11d91185",
+          "nombre": "qa.resultado",
+          "valor": "parcial",
+          "comentario": "Explica HTTP 429, pero las fuentes recuperadas y citadas no son las oficiales solicitadas."
+        },
+        "busqueda": {
+          "fuentes_utilizables": 7,
+          "intentos": [
+            {
+              "backend": "yahoo",
+              "returned": 7
+            }
+          ]
+        },
+        "fuentes_web_citadas": [
+          "https://rarp.org/rfc6585",
+          "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+          "http://rfcinfo.com/rfc-6585/4-429-too-many-requests/"
+        ]
+      },
+      "W02": {
+        "trace_id": "2608579f3424498bf8aa4993f0b98d10",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/2608579f3424498bf8aa4993f0b98d10",
+        "latencia_s": 6.197,
+        "costo_estimado_usd": 0.0031038,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1161,
+            "tokens_salida": 469
+          },
+          {
+            "nombre": "tool.ask_web_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.WebSearchAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.web_search",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.5-flash-lite",
+            "tokens_entrada": 1156,
+            "tokens_salida": 51
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "87cf6576-330c-5f41-ad53-a0f3a9aed941",
+          "nombre": "qa.resultado",
+          "valor": "completo",
+          "comentario": "Fecha correcta y fuente oficial de Python. Langfuse registra siete resultados utilizables."
+        },
+        "busqueda": {
+          "fuentes_utilizables": 7,
+          "intentos": [
+            {
+              "backend": "yahoo",
+              "returned": 7
+            }
+          ]
+        },
+        "fuentes_web_citadas": [
+          "https://www.python.org/downloads/release/python-3140/",
+          "https://blog.python.org/2025/10/python-3140-final-is-here/"
+        ]
+      },
+      "W04": {
+        "trace_id": "5dfd31a3de9de1c0af96bfe1e62e6660",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/5dfd31a3de9de1c0af96bfe1e62e6660",
+        "latencia_s": 8.107,
+        "costo_estimado_usd": 0.003213,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1154,
+            "tokens_salida": 626
+          },
+          {
+            "nombre": "agent.WebSearchAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.web_search",
+            "tipo": "TOOL",
+            "nivel": "WARNING"
+          },
+          {
+            "nombre": "tool.ask_web_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "3f753a50-b961-53ef-b018-5299ec03be81",
+          "nombre": "qa.resultado",
+          "valor": "abstención",
+          "comentario": "Los dos intentos de búsqueda devuelven cero resultados. Langfuse registra WARNING en la herramienta."
+        },
+        "busqueda": {
+          "fuentes_utilizables": 0,
+          "intentos": [
+            {
+              "backend": "yahoo",
+              "returned": 0
+            },
+            {
+              "backend": "duckduckgo,brave,mojeek,startpage",
+              "returned": 0
+            }
+          ]
+        }
+      }
+    },
+    "langfuse-web-final": {
+      "W04-replay": {
+        "trace_id": "baae8a77b36d59c14cd246ac1f4825ff",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/baae8a77b36d59c14cd246ac1f4825ff",
+        "latencia_s": 0.839,
+        "costo_estimado_usd": 0.0005393,
+        "observaciones": [
+          {
+            "nombre": "qa.replay.web",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.WebSearchAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.5-flash-lite",
+            "tokens_entrada": 1381,
+            "tokens_salida": 50
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "1b7a9931-4c33-5778-b1b1-317663ada4c7",
+          "nombre": "qa.resultado",
+          "valor": "completo",
+          "comentario": "Con los extractos originales y la instrucción ajustada, el agente identifica el dominio público y cita SQLite."
+        },
+        "fuentes_web_citadas": [
+          "https://sqlite.org/copyright-release.html",
+          "https://sqlite.org/index.html"
+        ]
+      },
+      "W04-real": {
+        "trace_id": "a5715cd29461621f1550c3a0808ff274",
+        "trace_url": "https://us.cloud.langfuse.com/project/cmx5chv4v03w9ad0ed1k87n84/traces/a5715cd29461621f1550c3a0808ff274",
+        "latencia_s": 7.469,
+        "costo_estimado_usd": 0.002778,
+        "observaciones": [
+          {
+            "nombre": "assistant-question",
+            "tipo": "SPAN",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "llm.generate",
+            "tipo": "GENERATION",
+            "nivel": "DEFAULT",
+            "modelo": "gemini-3.8-flash",
+            "tokens_entrada": 1154,
+            "tokens_salida": 510
+          },
+          {
+            "nombre": "tool.ask_web_agent",
+            "tipo": "TOOL",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "agent.WebSearchAgent",
+            "tipo": "AGENT",
+            "nivel": "DEFAULT"
+          },
+          {
+            "nombre": "tool.web_search",
+            "tipo": "TOOL",
+            "nivel": "WARNING"
+          }
+        ],
+        "calificacion_langfuse": {
+          "id": "3d1fc163-7c0b-51f5-975a-485d640f3465",
+          "nombre": "qa.resultado",
+          "valor": "abstención",
+          "comentario": "La búsqueda en vivo posterior sigue sin devolver extractos utilizables."
+        },
+        "busqueda": {
+          "fuentes_utilizables": 0,
+          "intentos": [
+            {
+              "backend": "yahoo",
+              "returned": 0
+            },
+            {
+              "backend": "duckduckgo,brave,mojeek,startpage",
+              "returned": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "trazas_y_calificaciones_verificadas": 17,
+  "costo_estimado_total_usd": 0.0487029
+}

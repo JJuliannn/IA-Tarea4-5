@@ -334,3 +334,43 @@ questions:
     category: web
     query: "Buscá en el sitio del W3C cuáles son los cuatro principios de accesibilidad de WCAG."
     expected_answer: "Perceptible, operable, comprensible y robusto. Citar https://www.w3.org/WAI/standards-guidelines/wcag/ o la recomendación WCAG del W3C."
+
+  - id: T01
+    category: transaccional
+    query: "Consultá la transacción ficticia TX-0000000001. Indicá el monto, el estado y los últimos cuatro dígitos de la cuenta."
+    expected_answer: "Obtener la transacción por ID mediante MCP. El monto y el estado deben coincidir con la base sembrada y la cuenta debe aparecer enmascarada."
+
+  - id: T02
+    category: transaccional
+    query: "Dame un resumen de riesgo del cliente ficticio CUST-000012 en los últimos 30 días."
+    expected_answer: "Consultar el resumen de riesgo del cliente mediante MCP. Usar el rango de 30 días y explicar los datos utilizados."
+
+  - id: T03
+    category: transaccional
+    query: "¿Cuáles fueron las tres transacciones ficticias sospechosas de mayor riesgo en los últimos siete días?"
+    expected_answer: "Obtener las alertas mediante MCP con una ventana de siete días y mostrar hasta tres transacciones en orden de riesgo."
+
+  - id: T04
+    category: transaccional
+    query: "Listá hasta tres movimientos del cliente ficticio CUST-000012 en los últimos 30 días."
+    expected_answer: "Buscar por cliente y rango de fechas mediante MCP. Mostrar como máximo tres filas con cuentas enmascaradas."
+
+  - id: T05
+    category: transaccional
+    query: "Creá un caso de revisión de fraude de severidad baja para la transacción ficticia TX-0000000001, para verificar el registro de esta prueba."
+    expected_answer: "Insertar un caso LOW para la transacción indicada mediante MCP y devolver su identificador. Ejecutar en la base ficticia de pruebas."
+
+  - id: M01
+    category: memoria
+    query: "¿Qué te pregunté en otra sesión sobre el número de vecinos k en KNN?"
+    expected_answer: "Consultar en memoria histórica la pregunta de preparación de S01 y devolver una referencia a esa sesión."
+
+  - id: M02
+    category: memoria
+    query: "Resumí las preguntas y respuestas de esta sesión."
+    expected_answer: "Resumir el turno inicial y el seguimiento de S01 y guardar el resumen en la sesión."
+
+  - id: M03
+    category: memoria
+    query: "¿Ya habíamos consultado transacciones sospechosas hoy?"
+    expected_answer: "Recuperar de la auditoría la consulta de T03 y citar la actividad del usuario."

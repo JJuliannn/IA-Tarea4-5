@@ -224,7 +224,7 @@ class Orchestrator:
                         if name == "ask_web_agent":
                             task_input = {**parameters, "question": question}
                         elif name == "ask_transactional_agent" and parameters["query"] != question:
-                            task_input = {"query": question, "context": parameters["query"]}
+                            task_input = {"query": parameters["query"], "context": question}
                     reply = self._delegate(A2ATask(
                         sender=AGENT_NAME, receiver=receiver, skill=skill, justification=justification,
                         user_id=user_id, session_id=session_id, trace_id=trace_id, input=task_input,

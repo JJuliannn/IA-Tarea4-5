@@ -57,6 +57,11 @@ La observación `assistant-question` agrupa la pregunta, la respuesta y las
 delegaciones. Las observaciones `llm.generate` muestran el modelo, el uso de
 tokens y el costo estimado. Langfuse muestra la latencia de cada observación.
 
+Para diagnosticar una abstención web, revisá `tool.web_search`. La observación
+registra qué proveedores se intentaron y cuántos extractos útiles se obtuvieron.
+La [evidencia de validación](informe/evidencias/langfuse-verificacion-2026-12-02.json)
+incluye los enlaces a las trazas y las calificaciones diagnósticas `qa.resultado`.
+
 ## Índices de apuntes
 
 Con el entorno virtual activo y los apuntes PDF, DOCX o Markdown en `data/apuntes/`:

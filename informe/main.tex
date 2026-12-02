@@ -87,26 +87,35 @@ El informe presenta primero la arquitectura y las responsabilidades de los agent
 
 \section{Evaluación experimental}
 \input{secciones/persona2_evaluacion}
-% Pendiente: casos transaccionales y de memoria.
+
 \subsection{Búsqueda web}
-Ejecutamos dos veces las cinco preguntas de búsqueda web (identificadas con \texttt{W}). Contamos como acierto cada respuesta que incluyó un enlace a una fuente oficial que respaldaba lo solicitado. En ambas corridas hubo tres aciertos y dos abstenciones.
+Contamos como acierto una respuesta que cubrió lo esencial y citó una fuente oficial. En tres corridas hubo 3, 3 y 4 aciertos de cinco. En la última, \texttt{W04} (SQLite) quedó sin evidencia y \texttt{W05} citó un borrador del W3C. Al repetir \texttt{W02} desde el chat, esta vez la búsqueda quedó sin evidencia.
+
+\subsection{Prueba integrada}
+El banco reúne 35 preguntas requeridas y tres de memoria. Ejecutamos 32 turnos con Gemini y PostgreSQL en Docker, incluidos los turnos que daban contexto a los seguimientos. Los cinco casos transaccionales coincidieron con la base ficticia. Pasaron los tres casos de memoria, cuatro de cinco seguimientos y las cinco abstenciones esperadas.
+
+Probamos las siete herramientas MCP y cinco rechazos de acceso. Contrastamos 26 delegaciones, seis llamadas MCP y 64 mensajes con los registros guardados. En Streamlit verificamos sesiones, fuentes, resúmenes y el enlace a la traza.
 
 \section{Problemas observados y medidas adoptadas}
 \input{secciones/persona2_errores}
 
-% Pendiente: análisis de los casos transaccionales.
-\textit{Búsqueda web.} Para mejorar el acceso a fuentes oficiales, decidimos ajustar los términos de búsqueda y la selección de buscadores. En la segunda corrida, la pregunta sobre las pautas de accesibilidad web (\texttt{W05}) obtuvo una fuente oficial por primera vez. Para la pregunta sobre el código HTTP 429 (\texttt{W01}), la búsqueda siguió sin devolver resultados. Para la pregunta sobre \texttt{git status} (\texttt{W03}), el agente citó la documentación oficial en la primera corrida y se abstuvo en la segunda al juzgar insuficientes los extractos recuperados. Habría que probar cada cambio por separado para medir su efecto.
+\textit{Seguimientos.} En K-means (\texttt{S05}), un pasaje de cinco mencionó el método del codo y la respuesta omitió el criterio para elegir \(k\). Al nombrar el método, cuatro pasajes lo cubrieron y la respuesta explicó el criterio.
 
-\textit{Orquestación.} En la consulta combinada de la Fig.~\ref{fig:langfuse}, la traza mostró que el agente transaccional recibió la pregunta completa y repitió parte de la explicación académica. Queda pendiente probar si enviar a cada agente solo la parte que le corresponde evita esa repetición.
+\textit{Búsqueda web.} En \texttt{W04}, la traza mostró que el agente respondió sobre contribuciones. Ajustamos la instrucción y repetimos la pregunta con los mismos extractos. El agente identificó el dominio público. Un nuevo intento de búsqueda quedó vacío.
+
+\textit{Conexión al MCP.} El MCP agotaba el tiempo de conexión con un puerto alternativo de PostgreSQL. Pasamos al proceso las variables de la base y confirmamos la conexión.
+
+\textit{Orquestación.} En la corrida inicial, el agente transaccional repetía la explicación académica. Acotamos su solicitud y conservamos la pregunta original como contexto para verificar la intención. La consulta de la Fig.~\ref{fig:langfuse} confirmó que cada agente respondió su parte. En una prueba intermedia aparecieron algunas tildes codificadas.
 
 \section{Conclusiones}
 Implementamos una aplicación que consulta apuntes y datos transaccionales ficticios desde una misma conversación. La prueba combinada mostró que el orquestador pudo reunir evidencia documental y el resultado de una llamada MCP en un turno. Las pruebas de acceso verificaron el enmascaramiento y el rechazo de operaciones fuera de las reglas (Cuadro~\ref{tab:verif}).
 
 En las 20 preguntas sobre los apuntes, las ventanas fijas recuperaron un documento anotado entre los cinco primeros resultados en el 90\,\% de los casos, frente al 85\,\% con la división por secciones. Esta última usó un 62\,\% menos de tokens de entrada y obtuvo una nota media similar (Cuadro~\ref{tab:rag-eval}). Las dos variantes se abstuvieron en las cinco preguntas fuera del corpus. La revisión manual permitió reconocer evidencia válida que las métricas automáticas pasaron por alto y detectar afirmaciones imprecisas aun cuando la respuesta incluía citas.
 
-Las trazas facilitaron el diagnóstico de problemas en la recuperación y la delegación. Queda por medir si ampliar las referencias anotadas cambia la comparación y si acotar las preguntas que recibe cada agente reduce las repeticiones en consultas mixtas.
+La prueba integrada identificó diferencias en la calidad de la búsqueda web y en la cobertura de los seguimientos aun cuando la delegación fue correcta.
 
-% Pendiente: instrucciones breves de ejecución (reproducibilidad), según el README.
+\section*{Reproducibilidad}
+El \texttt{README.md} describe la instalación, la configuración y el arranque con Docker Compose. Se puebla PostgreSQL con \texttt{python -m db.seed}, se indexan los apuntes con \texttt{python -m rag.index} y se abre el chat con \texttt{streamlit run app/streamlit\_app.py}. Las pruebas se ejecutan con \texttt{pytest -q} y los resultados se guardan en \path{informe/evidencias/}.
 
 \printbibliography
 

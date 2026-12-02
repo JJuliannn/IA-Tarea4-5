@@ -11,6 +11,18 @@ from common.contracts import A2ATask, Source
 from memory.store import MemoryStore
 
 
+def test_mcp_subprocess_receives_database_settings_without_gemini_key(monkeypatch):
+    monkeypatch.setenv("DB_PORT", "15432")
+    monkeypatch.setenv("DB_NAME", "fintrack_test")
+    monkeypatch.setenv("GEMINI_API_KEY", "clave-de-prueba")
+
+    env = orchestrator.TransactionalAgent()._server.env
+
+    assert env["DB_PORT"] == "15432"
+    assert env["DB_NAME"] == "fintrack_test"
+    assert "GEMINI_API_KEY" not in env
+
+
 def _gemini_response(part):
     return types.GenerateContentResponse(candidates=[
         types.Candidate(content=types.Content(role="model", parts=[part]), finish_reason="STOP"),
@@ -87,6 +99,34 @@ def test_model_text_without_a_delegation_is_not_used(monkeypatch):
     store.log_agent_call.assert_not_called()
 
 
+def test_mixed_request_limits_the_transactional_task_to_its_part(monkeypatch):
+    store = Mock(spec=MemoryStore)
+    store.session_window.return_value = []
+    assistant = orchestrator.Orchestrator(store)
+    question = "Explicá el descenso del gradiente y dame el riesgo de CUST-000012."
+    academic = "¿Qué es el descenso del gradiente?"
+    transactional = "Dame el resumen de riesgo de CUST-000012."
+    tasks = []
+
+    def delegate(task):
+        tasks.append(task)
+        return orchestrator.OrchestratorAnswer(answer=task.input["query"], status="completed", agent=task.receiver)
+
+    def run_tools(**options):
+        execute = options["executor"]
+        execute("ask_notes_agent", {"query": academic, "justification": "Consultar los apuntes."})
+        execute("ask_transactional_agent", {"query": transactional, "justification": "Consultar el riesgo."})
+        return llm.LLMResult(text="", model=options["model"])
+
+    monkeypatch.setattr(assistant, "_delegate", delegate)
+    monkeypatch.setattr(llm, "run_tools", run_tools)
+    reply = assistant.answer(question, user_id="demo", session_id="mixta")
+
+    assert reply.agents == ["NotesRAGAgent", "TransactionalAgent"]
+    assert tasks[0].input == {"query": academic}
+    assert tasks[1].input == {"query": transactional, "context": question}
+
+
 def test_historical_memory_uses_the_request_user_and_omits_sensitive_mcp_arguments(monkeypatch):
     store = Mock(spec=MemoryStore)
     store.session_window.return_value = []
@@ -135,6 +175,20 @@ def test_summary_is_persisted_only_for_a_valid_session_summary(monkeypatch):
     reply = agent.handle(task.model_copy(update={"skill": summarizer_agent.TEXT_SKILL, "input": {"text": "Texto de prueba"}}))
     assert reply.status == "completed"
     store.save_session_summary.assert_not_called()
+
+
+def test_web_tool_traces_each_backend_and_warns_when_there_are_no_sources(monkeypatch):
+    search = Mock()
+    search.text.side_effect = [web_search_agent.DDGSException("No results found."), []]
+    trace = Mock()
+    monkeypatch.setattr(web_search_agent, "DDGS", Mock(return_value=search))
+    monkeypatch.setattr(web_search_agent, "update_span", trace)
+
+    assert web_search_agent.web_search_tool("RFC 6585 429") == []
+    attempts = trace.call_args_list[0].kwargs["metadata"]["attempts"]
+    assert attempts == [{"backend": call.kwargs["backend"], "returned": 0} for call in search.text.call_args_list]
+    assert len(attempts) == 2
+    assert trace.call_args.kwargs["level"] == "WARNING"
 
 
 def test_web_citations_come_from_the_results(monkeypatch):
