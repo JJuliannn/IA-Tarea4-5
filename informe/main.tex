@@ -4,7 +4,7 @@
 \usepackage{csquotes}
 \usepackage[backend=biber,style=ieee]{biblatex} % para las referencias
 \addbibresource{bibtex/bib/Referencias_persona1.bib}
-% \addbibresource{bibtex/bib/Referencias_persona2.bib}
+\addbibresource{bibtex/bib/Referencias_persona2.bib}
 \addbibresource{bibtex/bib/Referencias_persona3.bib}
 \usepackage{graphicx}
 \usepackage{tikz}
@@ -32,26 +32,25 @@
 \title{Sistema multi-agente con RAG, A2A, MCP y memoria para consultar los apuntes del curso de Inteligencia Artificial}
 
 \author{\IEEEauthorblockN{1\textsuperscript{er} Oscar Roni}
-\IEEEauthorblockA{\textit{Escuela de computación (of Aff.)} \\
-\textit{I.T.C.R. (of Aff.)}\\
+\IEEEauthorblockA{\textit{Escuela de computación} \\
+\textit{I.T.C.R.}\\
 Cartago, Costa Rica \\}
 \and
 \IEEEauthorblockN{2\textsuperscript{do} José Brenes}
-\IEEEauthorblockA{\textit{Escuela de computación (of Aff.)} \\
-\textit{I.T.C.R. (of Aff.)}\\
+\IEEEauthorblockA{\textit{Escuela de computación} \\
+\textit{I.T.C.R.}\\
 Cartago, Costa Rica \\}
 \and
 \IEEEauthorblockN{3\textsuperscript{er} Sebastián Calvo}
-\IEEEauthorblockA{\textit{Escuela de computación (of Aff.)} \\
-\textit{I.T.C.R. (of Aff.)}\\
+\IEEEauthorblockA{\textit{Escuela de computación} \\
+\textit{I.T.C.R.}\\
 Cartago, Costa Rica \\}
 }
 
 \maketitle
 
 \begin{abstract}
-% Pendiente: se escribe al final, con los resultados de la evaluación.
-Pendiente.
+Presentamos un sistema multiagente para consultar apuntes de Inteligencia Artificial y datos transaccionales ficticios. El orquestador coordina agentes especializados con memoria conversacional, acceso controlado mediante MCP y trazas en Langfuse. El agente académico recupera pasajes de 62 apuntes y cita sus autores y páginas. En 25 preguntas, comparamos ventanas de tamaño fijo con fragmentos delimitados por secciones. En las preguntas sobre los apuntes, el acierto documental entre los cinco primeros resultados fue de 90\,\% con ventanas fijas y 85\,\% con secciones. La segmentación por secciones redujo los tokens de entrada en un 62\,\%, con una nota media similar. Ambas variantes se abstuvieron en las cinco preguntas fuera del alcance del corpus.
 \end{abstract}
 
 \renewcommand\IEEEkeywordsname{Palabras clave}
@@ -65,7 +64,8 @@ sistemas multi-agente, generación aumentada por recuperación, Model Context Pr
 \input{secciones/introduccion_aporte_persona1}
 
 Este trabajo integra consultas académicas y operativas en una misma aplicación. El desafío de diseño consiste en delegar cada parte de una pregunta y conservar el contexto y la evidencia que respaldan el resultado~\cite{equipo2026implementacion}.
-% Pendiente: aporte de RAG (Persona 2) y párrafo guía.
+
+La generación aumentada por recuperación (RAG) aporta evidencia al modelo antes de que redacte su respuesta~\cite{lewis2020rag}. En este trabajo se comparan dos formas de dividir los apuntes para medir cómo influyen en la recuperación, las citas y el consumo de tokens~\cite{equipo2026implementacion}.
 
 \section{Arquitectura general}
 \label{sec:arquitectura}
@@ -78,8 +78,7 @@ Este trabajo integra consultas académicas y operativas en una misma aplicación
 
 \section{Diseño del RAG y comparación de segmentación}
 \label{sec:rag}
-% Pendiente (Persona 2).
-Pendiente.
+\input{secciones/persona2_rag}
 
 % ---- Secciones de la Persona 1: MCP, seguridad y memoria ----
 \input{secciones/persona1}
@@ -89,18 +88,21 @@ Pendiente.
 \input{secciones/persona3_observabilidad}
 
 \section{Evaluación experimental}
-% Pendiente: evaluación RAG y casos transaccionales y de memoria.
+\input{secciones/persona2_evaluacion}
+% Pendiente: casos transaccionales y de memoria.
 \subsection{Búsqueda web}
 Se ejecutaron las cinco preguntas web del banco de evaluación. En la segunda corrida, tres respuestas incluyeron una fuente oficial (\texttt{W02}, \texttt{W04} y \texttt{W05}) y dos se abstuvieron. El criterio fue que la respuesta incluyera un enlace a una fuente oficial que respaldara la información solicitada. El repositorio conserva las respuestas y fuentes de ambas corridas~\cite{equipo2026implementacion}.
 
 \section{Análisis de errores}
-% Pendiente: análisis de los casos RAG y transaccionales.
+\input{secciones/persona2_errores}
+
+% Pendiente: análisis de los casos transaccionales.
 \textit{Búsqueda web.} En \texttt{W01}, la búsqueda no devolvió resultados. En \texttt{W03}, el agente recuperó siete resultados y consideró insuficientes sus extractos. La primera corrida obtuvo una fuente oficial para \texttt{W03}. Entre corridas cambiaron tanto la reformulación de la consulta como la selección de buscadores, lo que impide atribuir la diferencia a un solo factor~\cite{equipo2026implementacion}.
 
 \textit{Orquestación.} En la consulta combinada de la Fig.~\ref{fig:langfuse}, el agente transaccional recibió la pregunta completa y repitió parte de la explicación académica. Este caso sugiere limitar la entrada de cada agente a la parte que le corresponde y volver a ejecutar la prueba~\cite{equipo2026implementacion}.
 
 \section{Conclusiones}
-Pendiente.
+En el conjunto evaluado, las ventanas fijas recuperaron más evidencia anotada. La división por secciones necesitó un contexto de entrada más corto y obtuvo una calificación similar. Los casos de seguimiento muestran que conviene revisar tanto los pasajes recuperados como las respuestas y sus citas. La traza del sistema permite localizar en qué paso surgió cada diferencia~\cite{equipo2026implementacion}.
 
 % Pendiente: instrucciones breves de ejecución (reproducibilidad), según el README.
 

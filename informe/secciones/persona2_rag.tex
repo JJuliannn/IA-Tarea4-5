@@ -1,0 +1,41 @@
+El agente de apuntes recupera pasajes relacionados con la pregunta y los usa para elaborar una respuesta con fuentes. La Fig.~\ref{fig:rag-flujo} muestra cómo se preparan los índices y cómo se consultan desde el agente especializado de la Fig.~\ref{fig:arquitectura-componentes}~\cite{lewis2020rag,equipo2026implementacion}.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  etapa/.style={draw=black!65,rounded corners=1pt,fill=black!4,align=center,
+               minimum width=19mm,minimum height=8mm,inner sep=2pt,font=\scriptsize},
+  flujo/.style={-{Stealth[length=1.6mm]},semithick}
+]
+  \node[anchor=west,font=\footnotesize\bfseries,inner sep=0pt] at (0,20) {Preparación de los apuntes};
+  \node[etapa] (docs) at (10,11) {PDF y\\catálogo};
+  \node[etapa] (clean) at (31,11) {Limpieza\\y metadatos};
+  \node[etapa] (split) at (53,11) {Segmentación\\A o B};
+  \node[etapa] (build) at (76,11) {E5 y Chroma\\Índices A y B};
+  \draw[flujo] (docs.east) -- (clean.west);
+  \draw[flujo] (clean.east) -- (split.west);
+  \draw[flujo] (split.east) -- (build.west);
+
+  \node[anchor=west,font=\footnotesize\bfseries,inner sep=0pt] at (0,0) {Consulta del agente RAG};
+  \node[etapa] (ask) at (10,-9) {Pregunta del\\orquestador};
+  \node[etapa] (retrieve) at (31,-9) {Buscar\\en Chroma};
+  \node[etapa] (generate) at (53,-9) {Gemini con\\evidencia};
+  \node[etapa] (reply) at (76,-9) {Respuesta\\y citas};
+  \draw[flujo] (ask.east) -- (retrieve.west);
+  \draw[flujo] (retrieve.east) -- (generate.west);
+  \draw[flujo] (generate.east) -- (reply.west);
+\end{tikzpicture}
+\caption{Preparación de los dos índices y recuperación de evidencia para responder.}
+\label{fig:rag-flujo}
+\end{figure}
+
+\subsection{Preparación e indexación}
+Se procesaron 62 PDF de clases (212 páginas). El catálogo guarda archivo, autor, fecha, tema y semana, y cada fragmento conserva su sección y rango de páginas. Para buscar, se normalizaron espacios, ligaduras y tildes separadas por la extracción del PDF. Se descartaron encabezados y pies repetidos. El texto extraído se conservó para mostrar la evidencia tal como aparece en el apunte~\cite{equipo2026implementacion}.
+
+La \textbf{configuración A} usa ventanas de 500 tokens (unidades de texto) con 100 de solapamiento. El solapamiento conserva parte del contexto a ambos lados de un corte. La \textbf{configuración B} usa encabezados para mantener juntas las ideas de una sección y subdivide las secciones largas con el mismo límite y solapamiento. A produjo 476 fragmentos y B produjo 1\,260. Ambas usan el mismo corpus, tokenizador y modelo para aislar el efecto de la segmentación~\cite{equipo2026implementacion}.
+
+Se eligió \texttt{multilingual-e5-base} por su soporte de español y su ejecución local. El modelo representa textos y preguntas con vectores de 768 dimensiones, y Chroma guarda un índice persistente por variante y ordena los pasajes por similitud coseno. Así, indexar el corpus y buscar evidencia prescinde de la cuota de Gemini~\cite{wang2024multilinguale5,intfloat2026e5,equipo2026implementacion}.
+
+\subsection{Respuesta y citas}
+\texttt{NotesRAGAgent} ofrece \texttt{search\_notes} para devolver los fragmentos y \texttt{answer\_from\_notes} para generar una respuesta. Por defecto busca cinco fragmentos en B y permite aplicar filtros como fecha o semana. Cuando hay fragmentos disponibles, Gemini 3.5 Flash-Lite recibe hasta cinco y tiene un límite de 768 tokens de salida. El agente comprueba que los identificadores citados correspondan a los pasajes enviados y arma las referencias con el archivo, el autor y la página. Si la evidencia resulta insuficiente, lo indica en la respuesta~\cite{google2026models,equipo2026implementacion}.
