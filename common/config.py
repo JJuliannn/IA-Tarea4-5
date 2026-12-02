@@ -13,6 +13,7 @@ except ImportError:  # python-dotenv es opcional
     pass
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
+LANGFUSE_ENABLED = bool(os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"))
 
 
 def _env(name: str, default: str | None = None) -> str:

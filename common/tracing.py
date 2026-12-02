@@ -10,10 +10,11 @@ se convierten en no-ops y el sistema sigue funcionando.
 """
 from __future__ import annotations
 
-import os
 from typing import Any, Callable
 
-_ENABLED = bool(os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"))
+from common.config import LANGFUSE_ENABLED
+
+_ENABLED = LANGFUSE_ENABLED
 _client = None
 
 if _ENABLED:
@@ -79,6 +80,15 @@ def current_trace_id() -> str | None:
     if _client:
         try:
             return _client.get_current_trace_id()
+        except Exception:
+            return None
+    return None
+
+
+def trace_url(trace_id: str | None) -> str | None:
+    if _client and trace_id:
+        try:
+            return _client.get_trace_url(trace_id=trace_id)
         except Exception:
             return None
     return None

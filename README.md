@@ -8,6 +8,7 @@ common/        config, contratos A2A (AgentCard/A2ATask/A2AResult/AgentRegistry)
 db/            init/*.sql (esquema + roles + reglas) y seed.py (datos ficticios)
 mcp_server/    MCP Server "fintrack-mcp" (herramientas controladas) + security.py (reglas)
 agents/        orquestador, RAG, búsqueda web, resumidor y transaccional
+app/           chat en Streamlit y panel de sesiones, fuentes y trazas
 memory/        MemoryStore (memoria de sesión + histórica) y memory_tool
 rag/           ingesta, limpieza, segmentación A/B e indexación de apuntes
 agent_cards/   contratos A2A exportados en JSON
@@ -25,6 +26,36 @@ python -m db.seed                    # --reset para regenerar
 pytest -q
 python -m agents.transactional_agent "Dame un resumen de riesgo del cliente CUST-000012"
 ```
+
+## Interfaz web
+
+Después de instalar las dependencias, iniciar Postgres y preparar el índice de
+apuntes, abrí el chat desde la raíz del repositorio.
+
+```powershell
+python -m streamlit run app/streamlit_app.py --server.address 127.0.0.1
+```
+
+La interfaz usa el mismo usuario de demostración que la terminal (`demo-cli`).
+Podés crear una sesión, abrir una conversación guardada y resumirla. El panel
+lateral muestra los agentes y las fuentes de la respuesta seleccionada. Con las
+llaves de Langfuse configuradas en `.env`, también aparece el enlace a la traza.
+
+## Observabilidad con Langfuse
+
+Configurá `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` y `LANGFUSE_BASE_URL` en
+`.env` con las llaves y la URL regional del proyecto. Reiniciá Streamlit después
+de guardar esos cambios. Consultá la URL de tu proyecto en la [documentación de regiones de Langfuse](https://langfuse.com/security/data-regions).
+
+Enviá una pregunta nueva y elegí **Abrir traza en Langfuse** en el panel de la
+respuesta. Para la demo, podés usar estas preguntas.
+
+- **Apuntes.** «En descenso del gradiente, ¿en qué dirección se actualizan los parámetros? Citá los apuntes del curso». En `tool.rag`, revisá los fragmentos, su archivo, página y puntaje de similitud.
+- **MCP.** «Dame el resumen de riesgo del cliente ficticio CUST-000012». Revisá la llamada `mcp.get_customer_risk_summary` y su resultado dentro de `agent.TransactionalAgent`.
+
+La observación `assistant-question` agrupa la pregunta, la respuesta y las
+delegaciones. Las observaciones `llm.generate` muestran el modelo, el uso de
+tokens y el costo estimado. Langfuse muestra la latencia de cada observación.
 
 ## Índices de apuntes
 

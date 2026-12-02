@@ -16,5 +16,6 @@ pypdf>=6,<7
 python-docx>=1.2,<2
 PyYAML>=6,<7
 sentence-transformers>=5.2,<6
-# Persona 3 (búsqueda web)
+# Persona 3 (búsqueda web e interfaz)
 ddgs>=9,<10
+streamlit>=1.51,<2

@@ -110,6 +110,38 @@ class Orchestrator:
         for agent in (RAGAgent(), WebSearchAgent(), SummarizerAgent(self.store), TransactionalAgent()):
             self.registry.register(agent)
 
+    def _delegate(self, task: A2ATask) -> OrchestratorAnswer:
+        result = self.registry.dispatch(task)
+        return OrchestratorAnswer(
+            answer=result.answer or "El agente no pudo completar la consulta.", status=result.status,
+            agent=result.agent_name, sources=result.sources, tool_calls=result.tool_calls,
+        )
+
+    def _record_turn(self, session_id: str, question: str, reply: OrchestratorAnswer) -> OrchestratorAnswer:
+        reply.trace_id = current_trace_id()
+        if reply.status == "failed":
+            update_span(level="ERROR", status_message=reply.answer)
+        metadata = reply.model_dump(mode="json", include={"agents", "justification", "sources", "trace_id"})
+        self.store.add_turn(session_id, question, reply.answer, reply.agent, metadata=metadata)
+        return reply
+
+    @observe(name="assistant-session-summary")
+    def summarize_session(self, *, user_id: str, session_id: str) -> OrchestratorAnswer:
+        """Genera y registra el resumen solicitado mediante el botón de la interfaz."""
+        with trace_attributes(user_id=user_id, session_id=session_id, tags=["orchestrator", "summary"]):
+            question = "Resumí esta sesión."
+            update_span(input={"question": question})
+            self.store.ensure_session(session_id, user_id)
+            justification = "El usuario solicitó un resumen de esta sesión."
+            reply = self._delegate(A2ATask(
+                sender=AGENT_NAME, receiver=SUMMARY_CARD.agent_name, skill=SESSION_SKILL,
+                justification=justification, user_id=user_id, session_id=session_id,
+                trace_id=current_trace_id(), input={},
+            ))
+            reply.agents = [reply.agent]
+            reply.justification = justification
+            return self._record_turn(session_id, question, reply)
+
     def _answer_from_memory(self, *, question: str, user_id: str, session_id: str, parameters: dict) -> tuple[str, list[Source]]:
         payload = memory_tool(self.store, user_id=user_id, session_id=session_id, **parameters)
         rows = payload["data"]
@@ -147,6 +179,7 @@ class Orchestrator:
             raise ValueError("Usá un usuario de hasta 60 caracteres y una sesión de hasta 64 caracteres.")
 
         with trace_attributes(user_id=user_id, session_id=session_id, tags=["orchestrator"]):
+            update_span(input={"question": question})
             self.store.ensure_session(session_id, user_id)
             history = self.store.session_window(session_id)
             trace_id = current_trace_id()
@@ -192,14 +225,10 @@ class Orchestrator:
                             task_input = {**parameters, "question": question}
                         elif name == "ask_transactional_agent" and parameters["query"] != question:
                             task_input = {"query": question, "context": parameters["query"]}
-                    result = self.registry.dispatch(A2ATask(
+                    reply = self._delegate(A2ATask(
                         sender=AGENT_NAME, receiver=receiver, skill=skill, justification=justification,
                         user_id=user_id, session_id=session_id, trace_id=trace_id, input=task_input,
                     ))
-                    reply = OrchestratorAnswer(
-                        answer=result.answer or "El agente no pudo completar la consulta.", status=result.status,
-                        agent=result.agent_name, sources=result.sources, tool_calls=result.tool_calls,
-                    )
 
                 reply.justification = justification
                 reply.agents = [reply.agent]
@@ -257,11 +286,7 @@ class Orchestrator:
                         trace_id=trace_id,
                     )
 
-            reply.trace_id = trace_id
-            if reply.status == "failed":
-                update_span(level="ERROR", status_message=reply.answer)
-            self.store.add_turn(session_id, question, reply.answer, reply.agent)
-            return reply
+            return self._record_turn(session_id, question, reply)
 
 
 def main() -> int:

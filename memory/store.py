@@ -61,15 +61,26 @@ class MemoryStore:
                       (content if role == "user" else None, session_id))
         return row["id"]
 
-    def add_turn(self, session_id: str, question: str, answer: str, agent: str) -> None:
+    def add_turn(self, session_id: str, question: str, answer: str, agent: str,
+                 *, metadata: dict | None = None) -> None:
         """Guarda las dos partes del turno en una sola transacción."""
         with self._conn() as c, c.transaction():
             c.execute("UPDATE chat_sessions SET last_activity = now(),"
                       " title = coalesce(title, left(%s, 80)) WHERE session_id = %s",
                       (question, session_id))
-            c.execute("INSERT INTO chat_messages (session_id, role, content, agent)"
-                      " VALUES (%s, 'user', %s, NULL), (%s, 'assistant', %s, %s)",
-                      (session_id, question, session_id, answer, agent))
+            c.execute("INSERT INTO chat_messages (session_id, role, content, agent, metadata)"
+                      " VALUES (%s, 'user', %s, NULL, DEFAULT), (%s, 'assistant', %s, %s, %s)",
+                      (session_id, question, session_id, answer, agent, json.dumps(metadata or {}, ensure_ascii=False)))
+
+    def session_messages(self, session_id: str, user_id: str) -> list[dict]:
+        """Lee los mensajes de una sesión del usuario para mostrar la conversación."""
+        with self._conn() as c:
+            return c.execute(
+                "SELECT m.id, m.role, m.content, m.agent, m.metadata FROM chat_messages m"
+                " JOIN chat_sessions s USING (session_id) WHERE m.session_id = %s AND s.user_id = %s"
+                " AND m.role IN ('user', 'assistant') ORDER BY m.id",
+                (session_id, user_id),
+            ).fetchall()
 
     def session_window(self, session_id: str, max_turns: int = 10) -> list[dict]:
         """Memoria temporal: últimos `max_turns` pares usuario/asistente, en formato Messages API."""
@@ -129,7 +140,7 @@ class MemoryStore:
                              " ORDER BY id", (session_id,)).fetchall()
         return _jsonable(rows)
 
-    def list_sessions(self, user_id: str, limit: int = 10) -> list[dict]:
+    def list_sessions(self, user_id: str, limit: int | None = 10) -> list[dict]:
         with self._conn() as c:
             rows = c.execute(
                 "SELECT s.session_id, s.title, s.started_at, s.last_activity, s.summary,"

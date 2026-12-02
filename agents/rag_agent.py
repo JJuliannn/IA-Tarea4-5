@@ -156,7 +156,7 @@ def _format_answer(draft: _Draft, fragments: list[dict]) -> tuple[str, list[Sour
         if source.title.lower().endswith(".pdf"):
             location = f", p. {start}" if start == end else f", pp. {start}–{end}"
         references.append(f"[{number}] {source.title} ({author}{location})")
-    return "\n\n".join([*paragraphs, "**Fuentes**\n" + "\n".join(references)]), sources
+    return "\n\n".join([*paragraphs, "**Fuentes**\n\n" + "\n".join(f"- {reference}" for reference in references)]), sources
 
 
 class RAGAgent(BaseAgent):

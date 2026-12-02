@@ -18,6 +18,7 @@ def _gemini_response(part):
 
 
 def test_follow_up_uses_session_context_and_preserves_rag_citations(monkeypatch):
+    monkeypatch.setattr(orchestrator, "current_trace_id", lambda: None)
     previous = [
         {"role": "user", "content": "¿Qué es el descenso del gradiente?"},
         {"role": "assistant", "content": "Es un método de optimización."},
@@ -65,7 +66,11 @@ def test_follow_up_uses_session_context_and_preserves_rag_citations(monkeypatch)
     assert reply.answer == result.answer
     assert "[1] gradiente.pdf (Ana, p. 3)" in reply.answer
     assert reply.sources[0].reference == "gradiente.pdf#page=3"
-    store.add_turn.assert_called_once_with("apuntes", question, reply.answer, "NotesRAGAgent")
+    store.add_turn.assert_called_once_with(
+        "apuntes", question, reply.answer, "NotesRAGAgent",
+        metadata={"agents": ["NotesRAGAgent"], "sources": [reply.sources[0].model_dump(mode="json")],
+                  "justification": reason, "trace_id": None},
+    )
 
 
 def test_model_text_without_a_delegation_is_not_used(monkeypatch):
