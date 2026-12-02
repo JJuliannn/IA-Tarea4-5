@@ -1,0 +1,8 @@
+%=====================================================================
+% Aporte de la Persona 1: contratos A2A (common/contracts.py).
+% Va DENTRO de la sección "Diseño de agentes y responsabilidades" (Persona 3):
+%   \input{secciones/persona1_contratos}
+%=====================================================================
+
+\subsection{Contratos entre agentes}
+La comunicación entre agentes sigue las ideas del protocolo Agent2Agent (A2A). En él, cada agente publica una \textit{Agent Card} que describe sus capacidades, y los agentes intercambian tareas que tienen un ciclo de vida con estados~\cite{google2025a2a,a2aspec}. Cada agente define su \texttt{AgentCard} con los campos que pide el enunciado: nombre, descripción, rol, modelo, \textit{skills}, herramientas permitidas, esquemas de entrada y salida, restricciones y un ejemplo de llamada. Las tarjetas se exportan a \texttt{agent\_cards/*.json}. Una solicitud es un \texttt{A2ATask} con emisor, receptor, \textit{skill}, justificación y entrada, y la respuesta es un \texttt{A2AResult} con estado (\texttt{completed}, \texttt{rejected} o \texttt{failed}), respuesta, fuentes, datos usados, llamadas a herramientas, consumo de tokens y latencia. El orquestador solo se comunica con los demás agentes mediante \texttt{AgentRegistry.dispatch}. Ese método valida que el receptor tenga la \textit{skill} pedida, convierte cualquier excepción en un resultado \texttt{failed} y registra la llamada en la tabla \texttt{agent\_call\_log}.

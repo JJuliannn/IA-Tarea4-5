@@ -1,0 +1,115 @@
+%=====================================================================
+% Secciones de la Persona 1: MCP Server y base transaccional, reglas de
+% seguridad y acceso, y memoria temporal e histórica.
+% Se incluye en el documento principal con \input{secciones/persona1}
+% Código: db/, mcp_server/, agents/transactional_agent.py, memory/store.py
+% Resultados: pruebas funcionales del 2026-11-29 contra la BD en Docker
+%   (seed con semilla 4505) y pytest tests/test_security.py (10/10).
+% Presupuesto: ~1,5 páginas (el informe completo debe quedar en <= 6).
+%=====================================================================
+
+\section{Diseño del MCP Server}
+\label{sec:mcp}
+
+\subsection{Base de datos transaccional ficticia}
+La base corre en PostgreSQL~16~\cite{postgres16} dentro de un contenedor Docker, de modo que todos los integrantes obtienen el mismo entorno con un solo comando~\cite{merkel2014}. Contiene las entidades que pide el enunciado: clientes, cuentas, transacciones, casos de fraude y reglas de uso de herramientas, además de las tablas de auditoría y de memoria (Secciones~\ref{sec:seguridad} y~\ref{sec:memoria}). Todos los datos son sintéticos, lo que permite trabajar con información de apariencia sensible sin exponer a personas reales~\cite{jordon2022}.
+
+El script \texttt{db/seed.py} genera, con una semilla fija, 60 clientes, 74 cuentas y 9\,013 transacciones distribuidas en 90 días. Sobre la actividad normal inyecta los seis comportamientos sospechosos del enunciado y después un detector de reglas marca cada transacción. Las reglas basadas en monto, frecuencia, ubicación y horario son indicadores clásicos en la detección de fraude~\cite{bolton2002,abdallah2016}. El Cuadro~\ref{tab:patrones} resume las reglas. El puntaje de riesgo es la suma ponderada de los motivos, con un máximo de 100. En total quedan 71 transacciones marcadas (0{,}79\,\%), y algunas tienen más de un motivo.
+
+\begin{table}[t]
+\centering
+\caption{Reglas del detector y transacciones marcadas por cada motivo.}
+\label{tab:patrones}
+\footnotesize
+\begin{tabular}{@{}p{2.2cm}p{4.3cm}r@{}}
+\toprule
+Motivo & Condición & $n$ \\
+\midrule
+\texttt{VELOCITY\_BURST} & $\geq 6$ transacciones de la cuenta en 1\,h & 30 \\
+\texttt{HIGH\_AMOUNT} & $\geq 5\,000$ USD, o $>1\,000$ USD y $>20\times$ la mediana de la cuenta & 27 \\
+\texttt{NIGHT\_ACTIVITY} & hora local entre 00:00 y 05:00 & 11 \\
+\texttt{MULTI\_COUNTRY} & $\geq 2$ países el mismo día & 8 \\
+\texttt{RISK\_MISMATCH} & cliente de riesgo bajo y $\geq 3\,000$ USD & 6 \\
+\texttt{FAILED\_THEN\_OK} & $\geq 3$ fallidas en 30\,min y luego aprobada & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Herramientas expuestas}
+El servidor \texttt{fintrack-mcp} usa el SDK oficial de MCP para Python~\cite{mcppythonsdk} y se comunica por entrada y salida estándar (\textit{stdio}), uno de los transportes definidos en la especificación~\cite{mcpspec}. Expone siete herramientas de propósito fijo: \texttt{get\_\allowbreak transaction\_\allowbreak by\_\allowbreak id}, \texttt{search\_\allowbreak transactions}, \texttt{get\_\allowbreak customer\_\allowbreak risk\_\allowbreak summary}, \texttt{get\_\allowbreak recent\_\allowbreak flagged\_\allowbreak transactions}, \texttt{create\_\allowbreak fraud\_\allowbreak case}, \texttt{list\_\allowbreak fraud\_\allowbreak cases} y \texttt{get\_\allowbreak tool\_\allowbreak usage\_\allowbreak rules}. No existe una herramienta como \texttt{execute\_sql(query)}. Cada herramienta ejecuta una consulta fija y parametrizada, la defensa estándar contra la inyección SQL~\cite{halfond2006}, y así se elimina el riesgo de que el modelo componga SQL a partir de texto manipulado~\cite{pedro2023}. Todas responden con la misma estructura: estado (\texttt{ok}, \texttt{rejected} o \texttt{error}), datos, \texttt{data\_used} (tablas, filtros y agregados usados), reglas aplicadas y latencia.
+
+\subsection{Agente Transaccional}
+El Agente Transaccional usa el modelo Gemini 3.5 Flash-Lite~\cite{google2026models} con llamadas a funciones~\cite{google2026functions}, en un ciclo de razonar, invocar y observar de hasta seis pasos~\cite{yao2023react}. No tiene credenciales de la base: lanza el servidor MCP, obtiene la lista de herramientas y deja que el modelo elija. Los campos de contexto (\texttt{agent\_name}, \texttt{session\_id} y \texttt{trace\_id}) se eliminan del esquema que ve el modelo y los agrega el agente, de modo que el modelo no puede falsear la auditoría. Ante la pregunta ``¿qué transacciones sospechosas hubo en los últimos 7 días? Dame las 3 de mayor riesgo'', el agente hizo una sola llamada a \texttt{get\_\allowbreak recent\_\allowbreak flagged\_\allowbreak transactions}, respondió en 6{,}1\,s con 4\,263 tokens de entrada y 725 de salida, y los tres identificadores, montos y motivos coincidieron con la base. El prompt de sistema le exige cerrar cada respuesta con una sección de datos utilizados.
+
+\section{Reglas de seguridad y acceso}
+\label{sec:seguridad}
+
+Aplicamos defensa en profundidad, es decir, varios controles independientes de modo que la falla de uno no exponga los datos~\cite{nist80053}. Usamos tres capas.
+
+\textit{Base de datos.} Siguiendo el principio de mínimo privilegio~\cite{saltzer1975}, el servidor MCP se conecta con un rol que solo puede leer el dominio e insertar en \texttt{fraud\_cases} y en la auditoría. La aplicación usa otro rol que no puede leer transacciones, así que la única vía hacia ellas es el MCP. Un \textit{trigger} rechaza cualquier \texttt{UPDATE} o \texttt{DELETE} sobre las transacciones, incluso del administrador.
+
+\textit{Servidor MCP.} Las reglas viven en la tabla \texttt{tool\_usage\_rules} y el servidor las carga al iniciar, por lo que sus parámetros se pueden ajustar sin cambiar código (Cuadro~\ref{tab:reglas}). Los números de cuenta salen enmascarados y solo muestran los últimos cuatro dígitos, como exige el estándar PCI~DSS para mostrar números de cuenta~\cite{pcidss4}. El nombre del cliente se reduce a iniciales, y la cédula, el correo y el teléfono nunca se devuelven, en línea con el principio de minimización de datos~\cite{gdpr2016} y con la ley costarricense de protección de datos~\cite{ley8968}. Toda llamada, sea permitida, rechazada o con error, queda en \texttt{mcp\_audit\_log} con su justificación, sus parámetros y las reglas aplicadas, como recomienda NIST para la gestión de bitácoras~\cite{nist80092}. Los límites de rango, de filas y de filtros reducen la exposición si el agente es manipulado, que es la mitigación que OWASP propone contra la agencia excesiva~\cite{owasp2025llm}.
+
+\begin{table}[t]
+\centering
+\caption{Reglas aplicadas por el servidor MCP.}
+\label{tab:reglas}
+\footnotesize
+\begin{tabular}{@{}p{3.1cm}p{5.0cm}@{}}
+\toprule
+Regla & Comportamiento \\
+\midrule
+Justificación & Obligatoria, al menos 20 caracteres \\
+Enmascarado & Cuentas como \texttt{****1234} \\
+Sin datos personales & Iniciales; sin cédula, correo ni teléfono \\
+Solicitud sensible & Se rechaza si pide esos datos \\
+Sin consultas masivas & Al menos un filtro selectivo \\
+Rango de fechas & Obligatorio, máximo 90 días \\
+Filas & Máximo 50 por llamada \\
+Alertas recientes & Ventana máxima de 30 días \\
+Casos de fraude & Solo inserción, sin duplicados abiertos \\
+Inmutabilidad & Nunca se modifican transacciones \\
+Datos usados & \texttt{data\_used} en cada respuesta \\
+Auditoría & Toda llamada en \texttt{mcp\_audit\_log} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Agente.} El prompt de sistema repite las reglas y pide explicar los rechazos sin intentar evadirlos. Esta capa no es suficiente por sí sola, porque las instrucciones de un prompt pueden ser anuladas por una inyección~\cite{greshake2023}; por eso las reglas se hacen cumplir en el servidor y en la base, no en el modelo.
+
+\textit{Verificación.} Las funciones de seguridad tienen 10 pruebas unitarias que no requieren base de datos, y todas pasan. Además, invocamos las herramientas directamente contra la base; el Cuadro~\ref{tab:verif} muestra los resultados. Cuando se le pidió al agente la cédula, el correo y el número de cuenta completo de un cliente, se negó y ofreció el resumen anonimizado (3{,}6\,s). Una limitación es que esa negativa la tomó el modelo sin llamar al MCP, así que no quedó en la auditoría. Otra es que la detección de solicitudes sensibles se basa en palabras clave, por lo que puede tener falsos positivos y negativos.
+
+\begin{table}[t]
+\centering
+\caption{Verificación de las reglas contra la base de datos.}
+\label{tab:verif}
+\footnotesize
+\begin{tabular}{@{}p{5.0cm}p{3.0cm}@{}}
+\toprule
+Caso & Resultado \\
+\midrule
+Rol de la aplicación lee \texttt{transactions} & Denegado \\
+Rol del MCP ejecuta \texttt{UPDATE} & Denegado \\
+Administrador ejecuta \texttt{UPDATE} & Bloqueado (\textit{trigger}) \\
+Alertas de 7 días, por id, resumen de riesgo & Permitido (enmascarado) \\
+Búsqueda de 30 días con monto mínimo & Permitido (7 filas) \\
+Búsqueda sin filtro selectivo & Rechazado \\
+Búsqueda de 200 días & Rechazado \\
+Justificación pide cédula y correo & Rechazado \\
+Justificación de 3 caracteres & Rechazado \\
+Crear caso de fraude & Permitido \\
+Mismo caso por segunda vez & Rechazado (duplicado) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Memoria temporal e histórica}
+\label{sec:memoria}
+
+Un LLM no conserva estado entre llamadas, por lo que la memoria de un agente se implementa fuera del modelo~\cite{packer2023memgpt}. Suele dividirse en una memoria de corto plazo, dentro del contexto, y una de largo plazo, en almacenamiento externo~\cite{zhang2024memory,packer2023memgpt}.
+
+\textit{Memoria temporal de sesión.} Cada mensaje se guarda en \texttt{chat\_messages}. En cada pregunta se envían al orquestador los últimos diez turnos de la sesión, lo que le permite resolver seguimientos como ``¿y la segunda?''. La ventana es acotada porque los modelos aprovechan peor la información ubicada en el medio de contextos largos~\cite{liu2024lost}.
+
+\textit{Memoria histórica persistente.} Las sesiones y los mensajes se conservan en PostgreSQL junto con un resumen por sesión, que escribe el Agente Resumidor. Para buscar en el historial usamos la búsqueda de texto completo de PostgreSQL con configuración en español y la extensión \texttt{unaccent}, ordenando por relevancia~\cite{postgres16}. Si no hay coincidencias, se recurre a una búsqueda por palabras clave. Recuperar recuerdos según su relevancia para la consulta actual es la estrategia que siguen otros agentes con memoria~\cite{park2023generative}. El orquestador accede a esta memoria con la herramienta \texttt{memory\_tool}, cuyas cuatro acciones cubren las preguntas de ejemplo del enunciado: \texttt{search\_history} (``¿qué pregunté sobre descenso del gradiente?''), \texttt{session\_questions} (resumir o comparar las preguntas de la sesión), \texttt{list\_sessions} (sesiones pasadas y sus resúmenes) y \texttt{mcp\_activity}, que lee la auditoría del MCP para responder ``¿ya habíamos consultado transacciones sospechosas hoy?''. En la prueba, \texttt{search\_history} recuperó la pregunta anterior sobre transacciones sospechosas junto con su respuesta, y \texttt{mcp\_activity} devolvió la consulta permitida de ese mismo día.
+
+Como limitación, la búsqueda es léxica, por lo que no encuentra preguntas que usan sinónimos. Una mejora es recuperar los recuerdos por similitud de \textit{embeddings}, como lo hace~\cite{park2023generative}.
